@@ -1,0 +1,87 @@
+GEM location ID,Production/Reserves,Year,Fuel Description,Quantity,Quantity Unit,Reserve Classification,Datasource,Notes
+L100000322601,production,2025,oil and condensate,15.4966,million bbl/y,,GO-Tech-Prod-2026,"Bone Spring pools merged (BONE SPRING, BONE SPRING (O), BONESPRING(O), BONESPRING, BONE SPRINGS, BONE SPRINGS (O)); oil + lease condensate, bbl / 1e6"
+L100000322601,production,2025,gas,1372.8914,million m³/y,,GO-Tech-Prod-2026,"Bone Spring pools merged (BONE SPRING, BONE SPRING (O), BONESPRING(O), BONESPRING, BONE SPRINGS, BONE SPRINGS (O)); Mcf x 28.316846592 / 1e6 = million m³"
+L100000322640,production,2025,oil and condensate,1.7297,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100000322640,production,2025,gas,106.6013,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100000322645,production,2025,oil and condensate,1.2436,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100000322645,production,2025,gas,114.2618,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100000322693,production,2025,oil and condensate,2.6836,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100000322693,production,2025,gas,203.8842,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100000322706,production,2025,oil and condensate,5.9411,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100000322706,production,2025,gas,702.205,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100000322713,production,2025,oil and condensate,0.0038,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100000322713,production,2025,gas,2421.3561,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100000322720,production,2025,oil and condensate,1.0136,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100000322720,production,2025,gas,168.3193,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100000322742,production,2025,oil and condensate,8.3866,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100000322742,production,2025,gas,564.4808,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100000322749,production,2025,oil and condensate,0.6138,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100000322749,production,2025,gas,115.7492,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100000322788,production,2025,oil and condensate,8.9422,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100000322788,production,2025,gas,1052.4945,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100000322809,production,2025,oil and condensate,0.9708,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100000322809,production,2025,gas,119.6781,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100000322810,production,2025,oil and condensate,1.2159,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100000322810,production,2025,gas,30.2342,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100000322812,production,2025,oil and condensate,1.598,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100000322812,production,2025,gas,49.1583,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100000322815,production,2025,oil and condensate,0.1475,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100000322815,production,2025,gas,1222.0009,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100000322816,production,2025,oil and condensate,0.0874,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100000322816,production,2025,gas,2190.0409,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100000322817,production,2025,oil and condensate,1.4303,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100000322817,production,2025,gas,134.2826,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100000322818,production,2025,oil and condensate,0.0001,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100000322818,production,2025,gas,560.205,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100000322820,production,2025,oil and condensate,0.0391,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100000322820,production,2025,gas,712.2209,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100000322821,production,2025,oil and condensate,0.0,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100000322821,production,2025,gas,207.7624,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100001082428,production,2025,oil and condensate,1.5396,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100001082428,production,2025,gas,119.7638,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100001082430,production,2025,oil and condensate,1.1115,million bbl/y,,GO-Tech-Prod-2026,"Bone Spring pools merged (BONE SPRING, BONE SPRING (O), BONESPRING(O), BONESPRING, BONE SPRINGS, BONE SPRINGS (O)); oil + lease condensate, bbl / 1e6"
+L100001082430,production,2025,gas,86.7984,million m³/y,,GO-Tech-Prod-2026,"Bone Spring pools merged (BONE SPRING, BONE SPRING (O), BONESPRING(O), BONESPRING, BONE SPRINGS, BONE SPRINGS (O)); Mcf x 28.316846592 / 1e6 = million m³"
+L100001082432,production,2025,oil and condensate,0.7994,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100001082432,production,2025,gas,109.7232,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100001082436,production,2025,oil and condensate,0.8632,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100001082436,production,2025,gas,134.9956,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100001082437,production,2025,oil and condensate,5.9777,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100001082437,production,2025,gas,541.6208,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100001082439,production,2025,oil and condensate,2.3462,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100001082439,production,2025,gas,1037.2272,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100001082442,production,2025,oil and condensate,0.5945,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100001082442,production,2025,gas,91.7125,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100001082444,production,2025,oil and condensate,2.0616,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100001082444,production,2025,gas,140.2546,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100001082445,production,2025,oil and condensate,0.6677,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100001082445,production,2025,gas,88.4384,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100001082448,production,2025,oil and condensate,2.1547,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100001082448,production,2025,gas,211.5112,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100001082449,production,2025,oil and condensate,1.7271,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100001082449,production,2025,gas,144.2875,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100001082451,production,2025,oil and condensate,0.9371,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100001082451,production,2025,gas,90.7137,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100001082452,production,2025,oil and condensate,4.7982,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100001082452,production,2025,gas,916.5688,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100001082453,production,2025,oil and condensate,1.9547,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100001082453,production,2025,gas,346.0812,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100001082455,production,2025,oil and condensate,0.8993,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100001082455,production,2025,gas,77.4079,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100001082457,production,2025,oil and condensate,5.4282,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100001082457,production,2025,gas,401.0879,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100001082459,production,2025,oil and condensate,2.7767,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100001082459,production,2025,gas,752.1788,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100001082462,production,2025,oil and condensate,3.2352,million bbl/y,,GO-Tech-Prod-2026,"oil + lease condensate, bbl / 1e6"
+L100001082462,production,2025,gas,205.9583,million m³/y,,GO-Tech-Prod-2026,Mcf x 28.316846592 / 1e6 = million m³
+L100000325096,production,2025,oil and condensate,2.7039,million bbl/y,,GO-Tech-Prod-2026,"project level: whole OCD formation (Lower Wolfcamp), all operators and wells, CO2 pools excluded"
+L100000325096,production,2025,gas,463.1769,million m³/y,,GO-Tech-Prod-2026,"project level: whole OCD formation (Lower Wolfcamp), all operators and wells, CO2 pools excluded"
+L100000325108,production,2025,oil and condensate,8.0322,million bbl/y,,GO-Tech-Prod-2026,"project level: whole OCD formation (Wolfbone), all operators and wells, CO2 pools excluded"
+L100000325108,production,2025,gas,362.9738,million m³/y,,GO-Tech-Prod-2026,"project level: whole OCD formation (Wolfbone), all operators and wells, CO2 pools excluded"
+L100000325111,production,2025,oil and condensate,4.6905,million bbl/y,,GO-Tech-Prod-2026,"project level: whole OCD formation (Wolfcamp, North), all operators and wells, CO2 pools excluded"
+L100000325111,production,2025,gas,267.2993,million m³/y,,GO-Tech-Prod-2026,"project level: whole OCD formation (Wolfcamp, North), all operators and wells, CO2 pools excluded"
+L100000325112,production,2025,oil and condensate,5.7757,million bbl/y,,GO-Tech-Prod-2026,"project level: whole OCD formation (Wolfcamp, South), all operators and wells, CO2 pools excluded"
+L100000325112,production,2025,gas,474.2609,million m³/y,,GO-Tech-Prod-2026,"project level: whole OCD formation (Wolfcamp, South), all operators and wells, CO2 pools excluded"
+L100000325113,production,2025,oil and condensate,7.7671,million bbl/y,,GO-Tech-Prod-2026,"project level: whole OCD formation (Wolfcamp, Southwest), all operators and wells, CO2 pools excluded"
+L100000325113,production,2025,gas,452.3762,million m³/y,,GO-Tech-Prod-2026,"project level: whole OCD formation (Wolfcamp, Southwest), all operators and wells, CO2 pools excluded"
+L100000325114,production,2025,oil and condensate,7.5115,million bbl/y,,GO-Tech-Prod-2026,"project level: whole OCD formation (Wolfcamp, West), all operators and wells, CO2 pools excluded"
+L100000325114,production,2025,gas,713.1823,million m³/y,,GO-Tech-Prod-2026,"project level: whole OCD formation (Wolfcamp, West), all operators and wells, CO2 pools excluded"

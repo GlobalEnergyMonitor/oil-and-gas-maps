@@ -1,5 +1,14 @@
 [
  {
+  "gid": "1e4Y7ndfTtS-R4pVoogZ8POn6D_TwFwco",
+  "name": "GOGET_existing_update_latitude_longitude_locationaccuracy_coordinatesref_2026-12-11.csv",
+  "created_at": "2026-12-11T22:23:13.801Z",
+  "task_name": "Drive folder",
+  "parent_name": "Drive folder 19tZFtDXtN6nATfQA6flHh5MRx4WhcoDR",
+  "path": "files/1e4Y7ndfTtS-R4pVoogZ8POn6D_TwFwco_20261211T222313.csv",
+  "source": "https://drive.google.com/file/d/1e4Y7ndfTtS-R4pVoogZ8POn6D_TwFwco/view"
+ },
+ {
   "gid": "1LalgpLztIXaAFBtijQx2FyVFPISxZ3m4",
   "name": "GOGET_existing_update_milestone_timeline_texas_2026-12-08.csv",
   "created_at": "2026-12-08T19:15:48.287Z",
@@ -9,6 +18,43 @@
   "source": "https://drive.google.com/file/d/1LalgpLztIXaAFBtijQx2FyVFPISxZ3m4/view"
  },
  {
+  "replaces_asana": true,
+  "gid": "1QCHDrKelOPZsSLyY9nGKUn_OfIY0Kq1Uo-F5EIeRgns",
+  "name": "GOGET_existing_update_otherids_texas_2026-12-08.csv",
+  "created_at": "2026-12-14T18:58:24.127Z",
+  "task_name": "Drive folder",
+  "parent_name": "Drive folder 19tZFtDXtN6nATfQA6flHh5MRx4WhcoDR",
+  "path": "files/1QCHDrKelOPZsSLyY9nGKUn_OfIY0Kq1Uo-F5EIeRgns_20261214T185824.csv",
+  "source": "https://drive.google.com/file/d/1QCHDrKelOPZsSLyY9nGKUn_OfIY0Kq1Uo-F5EIeRgns/view"
+ },
+ {
+  "gid": "11NPtkhR9IKSH8g3vAoG_w4gwNZjWmnqf",
+  "name": "GOGET_existing_update_otheridslocation_2026-12-11.csv",
+  "created_at": "2026-12-11T22:23:13.810Z",
+  "task_name": "Drive folder",
+  "parent_name": "Drive folder 19tZFtDXtN6nATfQA6flHh5MRx4WhcoDR",
+  "path": "files/11NPtkhR9IKSH8g3vAoG_w4gwNZjWmnqf_20261211T222313.csv",
+  "source": "https://drive.google.com/file/d/11NPtkhR9IKSH8g3vAoG_w4gwNZjWmnqf/view"
+ },
+ {
+  "gid": "1E86edZ8WF2nQkONFOzkp4-zVHLTTgxj6",
+  "name": "GOGET_existing_update_production_2026-12-11.csv",
+  "created_at": "2026-12-11T22:23:13.814Z",
+  "task_name": "Drive folder",
+  "parent_name": "Drive folder 19tZFtDXtN6nATfQA6flHh5MRx4WhcoDR",
+  "path": "files/1E86edZ8WF2nQkONFOzkp4-zVHLTTgxj6_20261211T222313.csv",
+  "source": "https://drive.google.com/file/d/1E86edZ8WF2nQkONFOzkp4-zVHLTTgxj6/view"
+ },
+ {
+  "gid": "1-XFf5KMaHmLnhEPw5Zuwe-EGPW_9akrS",
+  "name": "GOGET_existing_update_projectoutlinewkt_projectoutlinewktref_2026-12-11.csv",
+  "created_at": "2026-12-11T22:23:13.817Z",
+  "task_name": "Drive folder",
+  "parent_name": "Drive folder 19tZFtDXtN6nATfQA6flHh5MRx4WhcoDR",
+  "path": "files/1-XFf5KMaHmLnhEPw5Zuwe-EGPW_9akrS_20261211T222313.csv",
+  "source": "https://drive.google.com/file/d/1-XFf5KMaHmLnhEPw5Zuwe-EGPW_9akrS/view"
+ },
+ {
   "gid": "1HNKSyfKvspOduEKV7vHB3dGAsxCOBdbq",
   "name": "GOGET_existing_update_unittype_texas_2026-12-04.csv",
   "created_at": "2026-12-04T21:09:16.898Z",
@@ -16,5 +62,14 @@
   "parent_name": "Drive folder 19tZFtDXtN6nATfQA6flHh5MRx4WhcoDR",
   "path": "files/1HNKSyfKvspOduEKV7vHB3dGAsxCOBdbq_20261204T210916.csv",
   "source": "https://drive.google.com/file/d/1HNKSyfKvspOduEKV7vHB3dGAsxCOBdbq/view"
+ },
+ {
+  "gid": "1w7pkCjWJrY_8KLB1cI0fHProjYrX-XmN",
+  "name": "GOGET_new_2026-12-14.csv",
+  "created_at": "2026-12-14T17:10:59.706Z",
+  "task_name": "Drive folder",
+  "parent_name": "Drive folder 19tZFtDXtN6nATfQA6flHh5MRx4WhcoDR",
+  "path": "files/1w7pkCjWJrY_8KLB1cI0fHProjYrX-XmN_20261214T171059.csv",
+  "source": "https://drive.google.com/file/d/1w7pkCjWJrY_8KLB1cI0fHProjYrX-XmN/view"
  }
 ]
