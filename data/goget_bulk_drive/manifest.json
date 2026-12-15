@@ -18,16 +18,6 @@
   "source": "https://drive.google.com/file/d/1LalgpLztIXaAFBtijQx2FyVFPISxZ3m4/view"
  },
  {
-  "replaces_asana": true,
-  "gid": "1QCHDrKelOPZsSLyY9nGKUn_OfIY0Kq1Uo-F5EIeRgns",
-  "name": "GOGET_existing_update_otherids_texas_2026-12-08.csv",
-  "created_at": "2026-12-14T18:58:24.127Z",
-  "task_name": "Drive folder",
-  "parent_name": "Drive folder 19tZFtDXtN6nATfQA6flHh5MRx4WhcoDR",
-  "path": "files/1QCHDrKelOPZsSLyY9nGKUn_OfIY0Kq1Uo-F5EIeRgns_20261214T185824.csv",
-  "source": "https://drive.google.com/file/d/1QCHDrKelOPZsSLyY9nGKUn_OfIY0Kq1Uo-F5EIeRgns/view"
- },
- {
   "gid": "11NPtkhR9IKSH8g3vAoG_w4gwNZjWmnqf",
   "name": "GOGET_existing_update_otheridslocation_2026-12-11.csv",
   "created_at": "2026-12-11T22:23:13.810Z",
@@ -37,6 +27,15 @@
   "source": "https://drive.google.com/file/d/11NPtkhR9IKSH8g3vAoG_w4gwNZjWmnqf/view"
  },
  {
+  "gid": "1A7n_b9TO1ow2L1GOhnh6ry8lIw-IKKzd",
+  "name": "GOGET_existing_update_otheridslocation_2026-12-14.csv",
+  "created_at": "2026-12-14T23:08:58.962Z",
+  "task_name": "Drive folder",
+  "parent_name": "Drive folder 19tZFtDXtN6nATfQA6flHh5MRx4WhcoDR",
+  "path": "files/1A7n_b9TO1ow2L1GOhnh6ry8lIw-IKKzd_20261214T230858.csv",
+  "source": "https://drive.google.com/file/d/1A7n_b9TO1ow2L1GOhnh6ry8lIw-IKKzd/view"
+ },
+ {
   "gid": "1E86edZ8WF2nQkONFOzkp4-zVHLTTgxj6",
   "name": "GOGET_existing_update_production_2026-12-11.csv",
   "created_at": "2026-12-11T22:23:13.814Z",
@@ -44,6 +43,15 @@
   "parent_name": "Drive folder 19tZFtDXtN6nATfQA6flHh5MRx4WhcoDR",
   "path": "files/1E86edZ8WF2nQkONFOzkp4-zVHLTTgxj6_20261211T222313.csv",
   "source": "https://drive.google.com/file/d/1E86edZ8WF2nQkONFOzkp4-zVHLTTgxj6/view"
+ },
+ {
+  "gid": "1lyNMpgJqqRPEwIppmFArDpws8YrsV1ii",
+  "name": "GOGET_existing_update_production_2026-12-14.csv",
+  "created_at": "2026-12-14T21:19:50.458Z",
+  "task_name": "Drive folder",
+  "parent_name": "Drive folder 19tZFtDXtN6nATfQA6flHh5MRx4WhcoDR",
+  "path": "files/1lyNMpgJqqRPEwIppmFArDpws8YrsV1ii_20261214T211950.csv",
+  "source": "https://drive.google.com/file/d/1lyNMpgJqqRPEwIppmFArDpws8YrsV1ii/view"
  },
  {
   "gid": "1-XFf5KMaHmLnhEPw5Zuwe-EGPW_9akrS",
