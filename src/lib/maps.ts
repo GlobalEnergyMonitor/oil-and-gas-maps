@@ -12,5 +12,6 @@ export const MAP_GROUPS: { label: string; maps: MapLink[] }[] = [
   { label: 'Combined', maps: [
     { slug: 'ggit-goget', label: 'GGIT (pipelines) + GOGET' },
     { slug: 'ggit-goget-gogpt', label: 'GGIT (pipelines) + GOGET + GOGPT + GGIT (LNG terminals)' },
+    { slug: 'ggit-goit-goget-gogpt', label: 'GGIT (pipelines) + GOIT (pipelines) + GOGET + GOGPT + GGIT (LNG terminals)' },
   ] },
 ];

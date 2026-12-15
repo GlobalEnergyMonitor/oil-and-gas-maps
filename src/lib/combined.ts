@@ -3,13 +3,15 @@
 //
 // Every source file uses the handoff-schema property names (PipelineName, Status, Wiki, ...), so one
 // config can drive several trackers on one map. Each source but the pipelines carries a `Tracker`
-// property; the pipelines file has none, which is how prep tells them apart.
+// property; the two pipelines files have none, which is how prep tells them apart, and their Fuel tells
+// GOIT (Oil, NGL) from GGIT (gas).
 import type { MapConfig, PrepConfig, FacetConfig, DetailItem } from './config.ts';
 import { MAP_DATA, PIPELINE_SHARED } from './pipelines.ts';
 
 /** the source files, all rebuilt daily (the pipelines whenever a route changes) */
 export const SOURCES = {
   pipelines: `${MAP_DATA}/ggit/ggit_map_latest.geojson`,
+  oilPipelines: `${MAP_DATA}/goit/goit_map_latest.geojson`,
   // field outlines, and centroid points for the fields that have no outline: each field is in exactly one
   gogetAreas: `${MAP_DATA}/ggit-goget/goget_areas_latest.geojson`,
   gogetPoints: `${MAP_DATA}/ggit-goget/goget_map_latest.geojson`,
@@ -47,10 +49,12 @@ export const COMBINED_COLORS: Record<string, string> = {
 const GOGET_STATUSES = ['operating', 'in-development', 'discovered', 'exploration', 'decommissioning', 'mothballed', 'abandoned', 'cancelled', 'underground gas storage', 'underground carbon storage', 'not found'];
 
 /** one legend section per tracker, each with its own switch; `on` are the ones shown at load */
-export function sections(on: string[], which: ('GGIT' | 'GOGET' | 'GOGPT' | 'GGIT-LNG')[]): FacetConfig[] {
+export function sections(on: string[], which: ('GGIT' | 'GOIT' | 'GOGET' | 'GOGPT' | 'GGIT-LNG')[]): FacetConfig[] {
   const all: Record<string, FacetConfig> = {
     GGIT: { key: 'pipelines', field: 'Status', label: 'GGIT (pipelines)', shape: 'line',
       values: ['operating', 'construction', 'proposed', 'shelved', 'mothballed', 'cancelled', 'retired', 'idle', 'idled', 'mixed status'] },
+    GOIT: { key: 'oil-pipelines', field: 'Status', label: 'GOIT (pipelines)', shape: 'line',
+      values: ['operating', 'construction', 'proposed', 'shelved', 'mothballed', 'cancelled', 'retired', 'idle', 'idled'] },
     GOGET: { key: 'extraction', field: 'Status', label: 'GOGET', shape: 'circle', values: GOGET_STATUSES },
     GOGPT: { key: 'plants', field: 'Status', label: 'GOGPT', shape: 'square',
       values: ['operating', 'construction', 'pre-construction', 'announced', 'shelved', 'mothballed', 'retired', 'cancelled'] },
@@ -73,8 +77,8 @@ export function combinedPrep(source: string[], opts: { lines: boolean }): PrepCo
     projectId: 'project',
     derive: {
       project: get => get('Wiki').trim() || get('UnitID', true).trim() || get('ProjectID').trim(),
-      // only the pipelines file has no Tracker property
-      tracker: get => get('Tracker', true).trim() || 'GGIT',
+      // only the pipelines files have no Tracker property; GOIT's carry Oil or NGL as the fuel, GGIT's gas
+      tracker: get => get('Tracker', true).trim() || (/^(oil|ngl)$/i.test(get('Fuel', true).trim()) ? 'GOIT' : 'GGIT'),
       // what sizes a mark: boe/d for the pipelines and extraction areas, which are measured the same way.
       // Plants and LNG terminals are drawn at one size, so theirs only weighs the slices of a mixed marker.
       scale: get => numberOrBlank(get('CapacityBOEd', true)) || numberOrBlank(get('CapacityMapScale', true)),

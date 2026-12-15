@@ -15,6 +15,7 @@ Deployed to GitHub Pages on every push to `main`:
 - https://globalenergymonitor.github.io/oil-and-gas-maps/trackers/goget/
 - https://globalenergymonitor.github.io/oil-and-gas-maps/trackers/ggit-goget/
 - https://globalenergymonitor.github.io/oil-and-gas-maps/trackers/ggit-goget-gogpt/
+- https://globalenergymonitor.github.io/oil-and-gas-maps/trackers/ggit-goit-goget-gogpt/
 
 ### When Pages can't deploy
 
@@ -128,6 +129,8 @@ The daily `build map data` workflow (`.github/workflows/build-map-data.yml`, 06:
 5. In the editor, run `install` once and allow the permissions. The log should say "no new files" or list a commit.
 
 When a new upload week starts, add its folder id to `FOLDERS` in `Code.gs` (here and in the Apps Script project).
+
+**The ggit-goit-goget-gogpt map** is every oil and gas tracker on one map: the ggit-goget-gogpt map plus the GOIT oil and NGL pipelines from `trackers/goit/`. It has no data files of its own. The two pipeline files carry no `Tracker` property, so prep labels a line GOIT when its `Fuel` is Oil or NGL and GGIT otherwise (`tracker` in `combinedPrep`). The two pipeline trackers share the status colors and get a legend section each.
 
 **The ggit-goget-gogpt map** is the ggit-goget map with two more sources: GOGPT
 oil & gas power plants and GGIT LNG terminals. It reads the GGIT pipelines file
