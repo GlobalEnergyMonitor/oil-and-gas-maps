@@ -131,7 +131,7 @@ The daily `build map data` workflow (`.github/workflows/build-map-data.yml`, 06:
 
 When a new upload week starts, add its folder id to `FOLDERS` in `Code.gs` (here and in the Apps Script project).
 
-**The explore-oil-and-gas map** is a parallel copy of the ggit-goit-goget-gogpt map, with the same sources and no data of its own, kept apart so it can change for the oil and gas landing page without touching the research map. Its config sets `hide` to leave out the panel title, the interim-map banner with the last-updated time, and the map menu; the download buttons stay, styled orange like the GEM website's (`siteButtons`), and every tracker's legend section starts collapsed.
+**The explore-oil-and-gas map** is a parallel copy of the ggit-goit-goget-gogpt map, with the same sources and no data of its own, kept apart so it can change for the oil and gas landing page without touching the research map. Its config sets `hide` to leave out the panel title, the interim-map banner with the last-updated time, and the map menu; the download buttons stay, styled orange like the GEM website's (`siteButtons`), and every tracker's legend section starts collapsed, named for what it holds (Oil pipelines, Gas pipelines, Extraction areas, Oil and gas plants, LNG terminals).
 
 **The ggit-goit-goget-gogpt map** is every oil and gas tracker on one map: the ggit-goget-gogpt map plus the GOIT oil and NGL pipelines from `trackers/goit/`. It has no data files of its own. The two pipeline files carry no `Tracker` property, so prep labels a line GOIT when its `Fuel` is Oil or NGL and GGIT otherwise (`tracker` in `combinedPrep`). The two pipeline trackers share the status colors and get a legend section each.
 
