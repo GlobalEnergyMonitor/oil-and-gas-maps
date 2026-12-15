@@ -212,6 +212,11 @@ export type ProjectionName = 'globe' | 'naturalEarth' | 'mercator';
 export interface MapConfig {
   slug: string;
   title: string;
+  /** parts of the page to leave out, for a map embedded in another page: the panel's title, the banner with
+   *  the data's last-updated time (the download buttons stay), and the menu that switches to other maps */
+  hide?: ('title' | 'updated' | 'mapMenu')[];
+  /** download buttons styled as on globalenergymonitor.org: solid orange, white bold text */
+  siteButtons?: boolean;
   /** data release, e.g. '2026-09'; part of the upload path */
   release: string;
   data: DataFiles;

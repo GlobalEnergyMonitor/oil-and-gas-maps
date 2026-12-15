@@ -73,11 +73,13 @@
   }
 </script>
 
-<section class="interim">
-  <div class="banner">
-    <div class="title">{interim.title}</div>
-    {#if updatedText}<div class="updated">last updated {updatedText}</div>{/if}
-  </div>
+<section class="interim" class:site={config.siteButtons}>
+  {#if !config.hide?.includes('updated')}
+    <div class="banner">
+      <div class="title">{interim.title}</div>
+      {#if updatedText}<div class="updated">last updated {updatedText}</div>{/if}
+    </div>
+  {/if}
   {#if canDownload && tracker.data?.src}
     <button onclick={() => download('all')} disabled={!!busy}>{busy === 'all' ? 'Preparing…' : (interim.downloadAllLabel ?? `Download ${interim.downloadNoun}`)}</button>
     {#if filtered}<button onclick={() => download('filtered')} disabled={!!busy}>{busy === 'filtered' ? 'Preparing…' : `Download filtered ${interim.downloadNoun}`}</button>{/if}
@@ -105,5 +107,9 @@
   button:disabled { opacity: 0.6; cursor: default; }
   .row { display: flex; gap: 0.35rem; }
   .clear { width: auto; flex: none; padding: 0.35rem 0.6rem; }
+  /* the GEM website's orange "Download data" button */
+  .site button { border: 1px solid var(--gem-orange); background: var(--gem-orange); color: var(--gem-white); font-weight: 700; border-radius: 0 10px 10px; padding: 0.55rem 0.9rem; }
+  .site button:hover:not(:disabled) { border-color: #e84728; background: #e84728; color: var(--gem-white); }
+  .site .clear { padding: 0.55rem 0.9rem; }
   .failed { margin: 0; color: var(--red); font-size: 0.8rem; }
 </style>

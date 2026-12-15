@@ -9,8 +9,12 @@ export const config: MapConfig = {
   ...COMBINED_SHARED,
   slug: 'explore-oil-and-gas',
   title: 'Explore oil and gas',
+  // the landing page shows this map in a frame with its own heading, so the panel starts at the download buttons
+  hide: ['title', 'updated', 'mapMenu'],
+  siteButtons: true,
   data: combinedData({ lines: true }),
   prep: combinedPrep([SOURCES.pipelines, SOURCES.oilPipelines, SOURCES.gogetAreas, SOURCES.gogetPoints, SOURCES.plants, SOURCES.lng], { lines: true }),
-  facets: [...sections(['GGIT', 'GOIT', 'GOGET', 'GOGPT', 'GGIT-LNG'], ['GGIT', 'GOIT', 'GOGET', 'GOGPT', 'GGIT-LNG']), ...GEO_FACETS],
+  // every tracker on, each legend section collapsed
+  facets: [...sections(['GGIT', 'GOIT', 'GOGET', 'GOGPT', 'GGIT-LNG'], ['GGIT', 'GOIT', 'GOGET', 'GOGPT', 'GGIT-LNG']).map(f => ({ ...f, collapsed: true })), ...GEO_FACETS],
   table: PIPELINE_TABLE,
 };

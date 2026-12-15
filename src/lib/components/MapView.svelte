@@ -546,7 +546,7 @@
 <div class="map" bind:this={container}></div>
 {#if tracker.view === 'map' && !tracker.loading}<MapKey {tracker} {sized} />{/if}
 <div class="map-buttons" role="toolbar" aria-label="Map options">
-  {#if import.meta.env.VITE_MAP_MENU !== '0'}<MapMenu slug={config.slug} />{/if}
+  {#if import.meta.env.VITE_MAP_MENU !== '0' && !config.hide?.includes('mapMenu')}<MapMenu slug={config.slug} />{/if}
   <div class="seg" role="group" aria-label="Projection">
     {#each PROJECTIONS as p}
       <button class:on={projection === p.name} aria-pressed={projection === p.name} onclick={() => setProjection(p.name)}>{p.label}</button>
