@@ -56,8 +56,14 @@ export class TrackerState {
   selection: Selection | null = $state.raw(null);
   /** the map's visible box [west, south, east, north], kept current by the map as it moves */
   bounds: [number, number, number, number] | null = $state.raw(null);
-  /** the table lists only what the map shows (false: everything that passes the filters) */
-  tableInView = $state(true);
+  /** which rows the table lists: what the map shows, the selected plants, or everything that passes the filters.
+   *  null until the user chooses: the selection if there is one, else the map's view */
+  tableChoice: 'view' | 'selected' | 'all' | null = $state(null);
+  get tableScope(): 'view' | 'selected' | 'all' {
+    const c = this.tableChoice;
+    if (c === 'selected' && !this.picked.size) return 'view';
+    return c ?? (this.picked.size ? 'selected' : 'view');
+  }
   /** bumps on every filter change (table caches key on it) */
   generation = $state(0);
   /** bumps on "reset all" (inputs holding their own text clear themselves) */

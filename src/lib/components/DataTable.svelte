@@ -51,8 +51,9 @@
   function scopeRows(res: Result): Int32Array | null {
     const d = tracker.data!, ids = res.columnRaw('__idx').values!;
     let want: (i: number) => boolean;
-    if (tracker.picked.size) want = i => tracker.picked.has(d.pid[i]);
-    else if (tracker.tableInView && tracker.inView) { const m = tracker.inView.mask; want = i => m[i] === 1; }
+    const scope = tracker.tableScope;
+    if (scope === 'selected') want = i => tracker.picked.has(d.pid[i]);
+    else if (scope === 'view' && tracker.inView) { const m = tracker.inView.mask; want = i => m[i] === 1; }
     else return null;
     const keep: number[] = [];
     for (let r = 0; r < res.rowCount; r++) if (want(ids[r])) keep.push(r);
@@ -95,7 +96,7 @@
   let seq = 0;
   // a new view or selection only re-picks rows of the result already in hand
   $effect(() => {
-    void tracker.inView; void tracker.picked; void tracker.tableInView;
+    void tracker.inView; void tracker.picked; void tracker.tableScope;
     if (!result || !grid) return;
     rows = scopeRows(result);
     show(result);
@@ -116,13 +117,14 @@
 </script>
 
 <div class="table-view" data-theme="light">
-  {#if tracker.picked.size}
-    <div class="scope">Showing the selected {config.assetLabel.many} ({rowCount.toLocaleString()}) <button onclick={() => tracker.clearPicked()}>Show all</button></div>
-  {:else if tracker.inView && tracker.tableInView}
-    <div class="scope">Showing {config.assetLabel.many} in the map's view ({rowCount.toLocaleString()}) <button onclick={() => (tracker.tableInView = false)}>Show all</button></div>
-  {:else if tracker.inView}
-    <div class="scope">Showing all {config.assetLabel.many} that pass the filters <button onclick={() => (tracker.tableInView = true)}>Only the map's view</button></div>
-  {/if}
+  <div class="scope" role="group" aria-label="Rows to show">
+    Show
+    {#each [['view', 'In view'], ['selected', 'Selected'], ['all', 'All']] as [k, label]}
+      <button class:on={tracker.tableScope === k} aria-pressed={tracker.tableScope === k}
+        disabled={k === 'selected' && !tracker.picked.size} onclick={() => (tracker.tableChoice = k as 'view' | 'selected' | 'all')}>{label}</button>
+    {/each}
+    <span class="count">{rowCount.toLocaleString()} {config.assetLabel.many}</span>
+  </div>
   <div class="grid" bind:this={el}></div>
   {#if !tracker.detailLoaded}
     <p class="msg">Loading table…</p>
@@ -133,8 +135,11 @@
 
 <style>
   .table-view { position: absolute; inset: 0; z-index: 5; background: var(--gem-white); padding-top: 52px; display: flex; flex-direction: column; }
-  .scope { flex: none; font-size: 0.82rem; padding: 0.35rem 0.75rem; color: var(--gem-midnight); background: var(--panel-bg); border-top: 1px solid var(--border); }
-  .scope button { font: inherit; font-weight: 600; margin-left: 0.5rem; background: none; border: 0; padding: 0; color: var(--interactive); cursor: pointer; text-decoration: underline; }
+  .scope { flex: none; display: flex; align-items: center; gap: 0.35rem; font-size: 0.82rem; padding: 0.35rem 0.75rem; color: var(--gem-midnight); background: var(--panel-bg); border-top: 1px solid var(--border); }
+  .scope button { font: inherit; font-weight: 600; padding: 0.15rem 0.7rem; border: 1px solid var(--border); border-radius: 999px; background: var(--gem-white); color: var(--gem-midnight); cursor: pointer; }
+  .scope button.on { background: var(--interactive); border-color: var(--interactive); color: var(--gem-white); }
+  .scope button:disabled { opacity: 0.45; cursor: default; }
+  .count { margin-left: auto; color: var(--text-muted); }
   .grid { flex: 1; min-height: 0; border-top: 1px solid var(--border); }
   .msg { position: absolute; top: calc(52px + 34px); left: 0; margin: 0; padding: 1rem; color: var(--text-muted); }
 
