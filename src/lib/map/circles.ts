@@ -33,6 +33,8 @@ export interface CircleStyle {
   highZoomMinRadius: number; highZoomMaxRadius: number; // px at zoom >= 10
   /** zoomed out, small units fade so the map shows where the capacity is rather than the unit count */
   lowZoomFade?: LowZoomFade;
+  /** see-through fill with a pale rim on larger circles, as in the gem-explorer plants view */
+  paleRim?: boolean;
   /** colour slots drawn above all others (marks holding any of them); within each group larger
    *  circles are drawn first */
   onTop?: number[];
@@ -152,6 +154,7 @@ uniform vec3 u_palette[${MAX_SLOTS}];
 in float v_fog;
 in float v_alpha;
 uniform float u_opacity;
+uniform float u_rim;
 uniform vec3 u_fog_rgb;
 uniform float u_dpr;
 uniform float u_pass;
@@ -187,6 +190,15 @@ void main() {
     vec3 c = sliceColor();
     col = mix(c * 0.6, c, inner);
     alpha = a * u_opacity * v_alpha;
+    if (u_rim > 0.5) {
+      // the fill stays see-through; only circles over a few px get a pale, firmer rim, so tiny
+      // ones do not hide the larger circles under them
+      float radius = v_radius / u_dpr;
+      float aa = 0.7 * u_dpr;
+      float rim = smoothstep(v_radius - w * 1.2 - aa, v_radius - w * 1.2 + aa, d) * smoothstep(2.0, 4.0, radius);
+      col = mix(c, vec3(1.0), rim * 0.9);
+      alpha *= mix(1.0, 1.3, rim);
+    }
   }
   frag = vec4(mix(col, u_fog_rgb, v_fog) * alpha, alpha); // premultiplied
 }`;
@@ -350,7 +362,7 @@ export class CirclesLayer implements CustomLayerInterface {
     this.prog = p;
     for (const u of ['u_flat_matrix', 'u_ref_hi', 'u_ref_lo', 'u_world', 'u_globe_matrix', 'u_clip_plane', 'u_mode',
       'u_transition', 'u_radius', 'u_zoom', 'u_lod', 'u_w_center', 'u_pass', 'u_highlight',
-      'u_fog_color', 'u_fog_range', 'u_cam_globe', 'u_fog_shift', 'u_fog_rgb', 'u_viewport', 'u_dpr', 'u_palette', 'u_opacity', 'u_fade']) {
+      'u_fog_color', 'u_fog_range', 'u_cam_globe', 'u_fog_shift', 'u_fog_rgb', 'u_viewport', 'u_dpr', 'u_palette', 'u_opacity', 'u_rim', 'u_fade']) {
       this.loc[u] = gl.getUniformLocation(p, u);
     }
 
@@ -532,6 +544,7 @@ export class CirclesLayer implements CustomLayerInterface {
     gl.uniform3fv(this.loc.u_palette, new Float32Array(s.palette.flat()));
     gl.uniform3f(this.loc.u_highlight, ...s.highlight);
     gl.uniform1f(this.loc.u_opacity, s.opacity);
+    gl.uniform1f(this.loc.u_rim, s.paleRim ? 1 : 0);
     const f = s.lowZoomFade;
     if (f) {
       const full = this.sqrtMax > this.sqrtMin ? (Math.sqrt(f.fullAt) - this.sqrtMin) / (this.sqrtMax - this.sqrtMin) : 0;

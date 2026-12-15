@@ -170,6 +170,8 @@ export interface CircleConfig {
   lowZoomFade?: { minOpacity: number; fullAt: number; fromZoom: number; toZoom: number };
   /** colour values drawn above all others (e.g. operating); otherwise larger circles are drawn first */
   onTop?: string[];
+  /** see-through fill with a pale rim on larger circles (gem-explorer's plants look) */
+  paleRim?: boolean;
 }
 
 export interface LineConfig {

@@ -82,7 +82,7 @@
       { palette: hexes.map(hexToRgb), highlight: hexToRgb(HIGHLIGHT), opacity: config.circles.opacity,
         minRadius: config.circles.minRadius, maxRadius: config.circles.maxRadius,
         highZoomMinRadius: config.circles.highZoomMinRadius, highZoomMaxRadius: config.circles.highZoomMaxRadius,
-        lowZoomFade: config.circles.lowZoomFade, onTop });
+        lowZoomFade: config.circles.lowZoomFade, paleRim: config.circles.paleRim, onTop });
     const picker = layer ? new PickIndex(marks.lon, marks.lat) : null;
     sized = !!layer && config.showCapacity !== false;
     // with a light copy of the lines (data.linesPreview), draw that first and swap the full lines in when they arrive

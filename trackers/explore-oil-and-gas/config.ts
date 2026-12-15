@@ -21,7 +21,8 @@ export const config: MapConfig = {
   hide: ['title', 'updated', 'mapMenu'],
   siteButtons: true,
   // see-through marks so layers that overlap (a pipeline across an extraction area, plants stacked on a terminal) stay visible
-  circles: { ...COMBINED_SHARED.circles, opacity: 0.5 },
+  // points follow gem-explorer's plants view: 0.72 fill, pale rim on big circles, and small ones fade out when zoomed out
+  circles: { ...COMBINED_SHARED.circles, opacity: 0.72, paleRim: true, lowZoomFade: { minOpacity: 0.06, fullAt: 2000, fromZoom: 5, toZoom: 9 } },
   lines: { ...COMBINED_SHARED.lines, opacity: 0.6 },
   areaOpacity: 0.18,
   data: combinedData({ lines: true }),

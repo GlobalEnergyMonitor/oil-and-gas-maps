@@ -80,8 +80,14 @@
       {#if updatedText}<div class="updated">last updated {updatedText}</div>{/if}
     </div>
   {/if}
-  {#if canDownload && tracker.data?.src}
-    <button onclick={() => download('all')} disabled={!!busy}>{busy === 'all' ? 'Preparing…' : (interim.downloadAllLabel ?? `Download ${interim.downloadNoun}`)}</button>
+  {#if canDownload && (tracker.data?.src || config.hide?.includes('title'))}
+    <div class="row top">
+      <button onclick={() => download('all')} disabled={!!busy || !tracker.data?.src}>{busy === 'all' ? 'Preparing…' : (interim.downloadAllLabel ?? `Download ${interim.downloadNoun}`)}</button>
+      {#if config.hide?.includes('title')}
+        <button class="collapse-inline" onclick={() => (tracker.panelHidden = true)} aria-label="Hide filters" title="Hide filters">‹</button>
+      {/if}
+    </div>
+    {#if tracker.data?.src}
     {#if filtered}<button onclick={() => download('filtered')} disabled={!!busy}>{busy === 'filtered' ? 'Preparing…' : `Download filtered ${interim.downloadNoun}`}</button>{/if}
     {#if selected}
       <div class="row">
@@ -90,6 +96,7 @@
       </div>
     {/if}
     {#if failed}<p class="failed" role="alert">{failed}</p>{/if}
+    {/if}
   {/if}
 </section>
 
@@ -105,7 +112,11 @@
   }
   button:hover:not(:disabled) { background: var(--red); color: var(--gem-white); }
   button:disabled { opacity: 0.6; cursor: default; }
-  .row { display: flex; gap: 0.35rem; }
+  .row { display: flex; gap: 0.35rem; align-items: stretch; }
+  .top button:first-child { flex: 1; min-width: 0; }
+  /* the collapse arrow beside the download button: plain, like the panel's own */
+  .collapse-inline, .site .collapse-inline { width: auto; flex: none; border: 0; background: none; color: var(--gem-midnight); font-size: 1.3rem; line-height: 1; padding: 0 0.25rem; }
+  .collapse-inline:hover:not(:disabled), .site .collapse-inline:hover:not(:disabled) { background: none; color: var(--gem-midnight); }
   .clear { width: auto; flex: none; padding: 0.35rem 0.6rem; }
   /* the GEM website's orange "Download data" button */
   .site button { border: 1px solid var(--gem-orange); background: var(--gem-orange); color: var(--gem-white); font-weight: 700; border-radius: 0 10px 10px; padding: 0.55rem 0.9rem; }
