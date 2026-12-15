@@ -221,7 +221,7 @@
     const colors = ['match', ['get', 'c'], ...Object.entries(config.color.values).flat(), config.color.other ?? '#8f8f8e'];
     map.addSource('gem-areas', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
     // fills only: at world zoom an outline on every area swamps the fill it traces
-    map.addLayer({ id: 'gem-areas', type: 'fill', source: 'gem-areas', paint: { 'fill-color': colors as any, 'fill-opacity': 0.35 } });
+    map.addLayer({ id: 'gem-areas', type: 'fill', source: 'gem-areas', paint: { 'fill-color': colors as any, 'fill-opacity': config.areaOpacity ?? 0.35 } });
     map.addLayer({ id: 'gem-areas-hl', type: 'line', source: 'gem-areas', filter: ['==', ['get', 'i'], -1],
       paint: { 'line-color': HIGHLIGHT, 'line-width': 2 } });
     // not awaited: the map is usable while the outlines come in

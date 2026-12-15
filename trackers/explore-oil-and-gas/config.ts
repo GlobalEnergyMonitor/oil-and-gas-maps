@@ -20,6 +20,10 @@ export const config: MapConfig = {
   // the landing page shows this map in a frame with its own heading, so the panel starts at the download buttons
   hide: ['title', 'updated', 'mapMenu'],
   siteButtons: true,
+  // see-through marks so layers that overlap (a pipeline across an extraction area, plants stacked on a terminal) stay visible
+  circles: { ...COMBINED_SHARED.circles, opacity: 0.5 },
+  lines: { ...COMBINED_SHARED.lines, opacity: 0.6 },
+  areaOpacity: 0.18,
   data: combinedData({ lines: true }),
   prep: combinedPrep([SOURCES.pipelines, SOURCES.oilPipelines, SOURCES.gogetAreas, SOURCES.gogetPoints, SOURCES.plants, SOURCES.lng], { lines: true }),
   // every tracker on, each legend section collapsed and named for what it holds rather than the tracker

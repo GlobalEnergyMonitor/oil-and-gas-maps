@@ -251,6 +251,8 @@ export interface MapConfig {
   /** zoom of the satellite thumbnail for single-location projects */
   satelliteZoom: number;
   circles: CircleConfig;
+  /** fill opacity of extraction-area polygons (default 0.35); lower lets what lies under them show */
+  areaOpacity?: number;
   /** with data.lines */
   lines?: LineConfig;
   /** zoomBy: added to the width-based starting zoom (e.g. a regional map) */
