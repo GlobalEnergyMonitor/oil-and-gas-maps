@@ -5,8 +5,8 @@
 // config can drive several trackers on one map. Each source but the pipelines carries a `Tracker`
 // property; the two pipelines files have none, which is how prep tells them apart, and their Fuel tells
 // GOIT (Oil, NGL) from GGIT (gas).
-import type { MapConfig, PrepConfig, FacetConfig, DetailItem } from './config.ts';
-import { MAP_DATA, PIPELINE_SHARED } from './pipelines.ts';
+import type { MapConfig, PrepConfig, FacetConfig, DetailItem, TableColumn } from './config.ts';
+import { MAP_DATA, PIPELINE_SHARED, PIPELINE_TABLE } from './pipelines.ts';
 
 /** the source files, all rebuilt daily (the pipelines whenever a route changes) */
 export const SOURCES = {
@@ -49,6 +49,9 @@ export const COMBINED_COLORS: Record<string, string> = {
 const GOGET_STATUSES = ['operating', 'in-development', 'discovered', 'exploration', 'decommissioning', 'mothballed', 'abandoned', 'cancelled', 'underground gas storage', 'underground carbon storage', 'not found'];
 
 /** one legend section per tracker, each with its own switch; `on` are the ones shown at load */
+/** the table for a map of pipelines and other trackers: a pipeline row is a segment, anything else a unit */
+export const MIXED_TABLE: TableColumn[] = PIPELINE_TABLE.map(c => c.field === 'SegmentName' ? { ...c, label: 'Segment/Unit' } : c);
+
 export function sections(on: string[], which: ('GGIT' | 'GOIT' | 'GOGET' | 'GOGPT' | 'GGIT-LNG')[]): FacetConfig[] {
   const all: Record<string, FacetConfig> = {
     GGIT: { key: 'pipelines', field: 'Status', label: 'GGIT (pipelines)', shape: 'line',

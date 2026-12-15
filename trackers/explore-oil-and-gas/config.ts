@@ -1,6 +1,5 @@
 import type { MapConfig } from '../../src/lib/config.ts';
-import { COMBINED_SHARED, SOURCES, combinedPrep, combinedData, GEO_FACETS, sections } from '../../src/lib/combined.ts';
-import { PIPELINE_TABLE } from '../../src/lib/pipelines.ts';
+import { COMBINED_SHARED, SOURCES, combinedPrep, combinedData, GEO_FACETS, sections, MIXED_TABLE } from '../../src/lib/combined.ts';
 
 // Explore oil and gas: a parallel copy of the ggit-goit-goget-gogpt map (every oil and gas tracker on one
 // map), kept separate so it can change for the oil and gas landing page without touching the research map.
@@ -32,5 +31,5 @@ export const config: MapConfig = {
   // every tracker on, each legend section collapsed and named for what it holds rather than the tracker
   facets: [...sections(['GOIT', 'GGIT', 'GOGET', 'GOGPT', 'GGIT-LNG'], ['GOIT', 'GGIT', 'GOGET', 'GOGPT', 'GGIT-LNG'])
     .map(f => ({ ...f, label: LABELS[f.scope!.value as string], collapsed: true })), ...GEO_FACETS],
-  table: PIPELINE_TABLE,
+  table: MIXED_TABLE,
 };
