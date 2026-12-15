@@ -9,7 +9,7 @@
 </script>
 
 <div class="layout" class:collapsed={tracker.panelHidden}>
-  <aside class="panel" class:open={drawerOpen} aria-label="Filters">
+  <aside class="panel" class:open={drawerOpen} class:notitle={tracker.config.hide?.includes('title')} aria-label="Filters">
     <div class="panel-head">
       <h1 class:sr-only={tracker.config.hide?.includes('title')}>{tracker.config.title}</h1>
       <button class="collapse" onclick={() => (tracker.panelHidden = true)} aria-label="Hide filters">‹</button>
@@ -43,6 +43,11 @@
   /* a hidden title stays for screen readers; the collapse button keeps its place on the right */
   h1.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   h1.sr-only + .collapse { margin-left: auto; }
+  /* no title: the collapse arrow sits on the first button's line instead of a row of its own */
+  .panel { position: relative; }
+  .notitle .panel-head { position: absolute; top: 0.85rem; right: 1rem; height: 2.4rem; padding: 0; align-items: center; z-index: 1; }
+  .notitle .panel-body { padding-top: 0.85rem; }
+  .notitle .panel-body :global(.interim > button:first-of-type) { width: calc(100% - 2rem); }
   h1 { font-size: 1.05rem; line-height: 1.25; margin: 0; flex: 1; color: var(--gem-midnight); font-weight: 600; }
   .panel-head button { background: none; border: 0; font-size: 1.3rem; line-height: 1; cursor: pointer; color: var(--gem-midnight); padding: 0 0.25rem; }
   .drawer-close { display: none; }
