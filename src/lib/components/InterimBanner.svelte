@@ -51,7 +51,7 @@
     setTimeout(() => URL.revokeObjectURL(url), 60000); // give the browser time to start the save
   }
 
-  async function download(kind: 'all' | 'filtered' | 'selected') {
+  async function download(kind: 'all' | 'filtered' | 'selected' | 'view') {
     if (busy) return;
     busy = kind; failed = '';
     try {
@@ -60,7 +60,8 @@
       const keep = new Set<number>();
       for (let i = 0; i < d.n; i++) {
         // selected plants download whole, even where the filters hide some of their units
-        const want = kind === 'filtered' ? !tracker.mask || tracker.mask[i] === 1 : tracker.picked.has(d.pid[i]);
+        const want = kind === 'filtered' ? !tracker.mask || tracker.mask[i] === 1
+          : kind === 'view' ? tracker.inView?.mask[i] === 1 : tracker.picked.has(d.pid[i]);
         if (want) keep.add(d.src![i]);
       }
       const fc = JSON.parse(body);
@@ -89,6 +90,7 @@
     </div>
     {#if tracker.data?.src}
     {#if filtered}<button onclick={() => download('filtered')} disabled={!!busy}>{busy === 'filtered' ? 'Preparing…' : `Download filtered ${interim.downloadNoun}`}</button>{/if}
+    {#if tracker.inView}<button onclick={() => download('view')} disabled={!!busy}>{busy === 'view' ? 'Preparing…' : `Download ${config.assetLabel.many} in view`}</button>{/if}
     {#if selected}
       <div class="row">
         <button onclick={() => download('selected')} disabled={!!busy}>{busy === 'selected' ? 'Preparing…' : `Download selected ${interim.downloadNoun}`}</button>

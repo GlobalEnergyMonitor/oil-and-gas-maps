@@ -75,7 +75,7 @@
     .drawer-close { display: block; }
     .panel.notitle .panel-head { display: flex; }
     .panel.notitle .panel-body { padding-top: 0; }
-    .collapse-inline { display: none !important; }
+    .panel :global(.collapse-inline) { display: none !important; }
     .drawer-open, .key-open { display: inline-block; }
     /* the map's own buttons take the top edge on a phone */
     .main-buttons { top: auto; bottom: 34px; }

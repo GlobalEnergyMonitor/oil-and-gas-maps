@@ -43,15 +43,37 @@
   }
   let text: Reader[] = [];
   let href: (Reader | null)[] = [];
+  // the full result, and the rows of it the table shows (null = all): what is selected, else what is in the map's view
+  let result: Result | null = null;
+  let rows: Int32Array | null = null;
+  let total = $state(0);
+
+  function scopeRows(res: Result): Int32Array | null {
+    const d = tracker.data!, ids = res.columnRaw('__idx').values!;
+    let want: (i: number) => boolean;
+    if (tracker.picked.size) want = i => tracker.picked.has(d.pid[i]);
+    else if (tracker.tableInView && tracker.inView) { const m = tracker.inView.mask; want = i => m[i] === 1; }
+    else return null;
+    const keep: number[] = [];
+    for (let r = 0; r < res.rowCount; r++) if (want(ids[r])) keep.push(r);
+    return Int32Array.from(keep);
+  }
 
   function show(res: Result) {
+    result = res;
     text = cols.map(c => {
       const read = reader(res, c.field);
-      return c.numeric ? r => { const v = read(r); return typeof v === 'number' ? fmtCap(v) : v; } : read;
+      const at = (r: number) => read(rows ? rows[r] : r);
+      return c.numeric ? r => { const v = at(r); return typeof v === 'number' ? fmtCap(v) : v; } : at;
     });
-    href = cols.map(c => (c.linkField ? reader(res, c.linkField) : null));
-    rowCount = res.rowCount;
-    grid?.reset(res.rowCount);
+    href = cols.map(c => {
+      if (!c.linkField) return null;
+      const read = reader(res, c.linkField);
+      return (r: number) => read(rows ? rows[r] : r);
+    });
+    total = res.rowCount;
+    rowCount = rows ? rows.length : res.rowCount;
+    grid?.reset(rowCount);
   }
 
   onMount(() => {
@@ -71,6 +93,13 @@
 
   // new filters or sort: query the whole result; the last result stays on screen until it arrives
   let seq = 0;
+  // a new view or selection only re-picks rows of the result already in hand
+  $effect(() => {
+    void tracker.inView; void tracker.picked; void tracker.tableInView;
+    if (!result || !grid) return;
+    rows = scopeRows(result);
+    show(result);
+  });
   $effect(() => {
     void tracker.generation;
     const s = sort, data = tracker.data;
@@ -80,22 +109,32 @@
     data.tableResult(f, $state.snapshot(s)).then(res => {
       if (mine !== seq || !grid) return;
       grid.setSort(s && { col: cols.findIndex(c => c.field === s.field), dir: s.desc ? 'desc' : 'asc' });
+      rows = scopeRows(res);
       show(res);
     }, e => { tracker.error = `Table failed: ${e?.message ?? e}`; });
   });
 </script>
 
 <div class="table-view" data-theme="light">
+  {#if tracker.picked.size}
+    <div class="scope">Showing the selected {config.assetLabel.many} ({rowCount.toLocaleString()}) <button onclick={() => tracker.clearPicked()}>Show all</button></div>
+  {:else if tracker.inView && tracker.tableInView}
+    <div class="scope">Showing {config.assetLabel.many} in the map's view ({rowCount.toLocaleString()}) <button onclick={() => (tracker.tableInView = false)}>Show all</button></div>
+  {:else if tracker.inView}
+    <div class="scope">Showing all {config.assetLabel.many} that pass the filters <button onclick={() => (tracker.tableInView = true)}>Only the map's view</button></div>
+  {/if}
   <div class="grid" bind:this={el}></div>
   {#if !tracker.detailLoaded}
     <p class="msg">Loading table…</p>
-  {:else if tracker.matched === 0}
+  {:else if rowCount === 0 && total === 0}
     <p class="msg">No {config.assetLabel.many} match the filters.</p>
   {/if}
 </div>
 
 <style>
   .table-view { position: absolute; inset: 0; z-index: 5; background: var(--gem-white); padding-top: 52px; display: flex; flex-direction: column; }
+  .scope { flex: none; font-size: 0.82rem; padding: 0.35rem 0.75rem; color: var(--gem-midnight); background: var(--panel-bg); border-top: 1px solid var(--border); }
+  .scope button { font: inherit; font-weight: 600; margin-left: 0.5rem; background: none; border: 0; padding: 0; color: var(--interactive); cursor: pointer; text-decoration: underline; }
   .grid { flex: 1; min-height: 0; border-top: 1px solid var(--border); }
   .msg { position: absolute; top: calc(52px + 34px); left: 0; margin: 0; padding: 1rem; color: var(--text-muted); }
 

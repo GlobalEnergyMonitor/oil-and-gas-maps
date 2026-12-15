@@ -457,6 +457,13 @@
       labelTimer = window.setTimeout(() => updateLabels(data, marks, layer, picker), 60);
     };
     map.on('moveend', scheduleLabels);
+    // the table and the "in view" download follow what the map shows
+    const reportBounds = () => {
+      const b = map.getBounds();
+      if (b) tracker.bounds = [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()];
+    };
+    map.on('moveend', reportBounds);
+    reportBounds();
     data.detailReady.then(scheduleLabels, () => {});
   }
 

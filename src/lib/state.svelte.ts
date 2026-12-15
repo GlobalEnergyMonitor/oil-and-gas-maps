@@ -54,6 +54,10 @@ export class TrackerState {
   /** a phone: the map key is open */
   keyOpen = $state(false);
   selection: Selection | null = $state.raw(null);
+  /** the map's visible box [west, south, east, north], kept current by the map as it moves */
+  bounds: [number, number, number, number] | null = $state.raw(null);
+  /** the table lists only what the map shows (false: everything that passes the filters) */
+  tableInView = $state(true);
   /** bumps on every filter change (table caches key on it) */
   generation = $state(0);
   /** bumps on "reset all" (inputs holding their own text clear themselves) */
@@ -61,6 +65,27 @@ export class TrackerState {
 
   map: MapHooks | null = null;
   private seq = 0;
+
+  /** units that pass the filters and lie in the map's view (a unit counts if its bounding box touches it);
+   *  null when the view leaves out nothing, or the map has not reported its view yet */
+  inView: { mask: Uint8Array; count: number } | null = $derived.by(() => {
+    const d = this.data, b = this.bounds;
+    if (!d || !b) return null;
+    const [w, s, e, n] = b, span = e - w, all = span >= 360;
+    const keep = this.mask, bb = d.bbox, mask = new Uint8Array(d.n);
+    let count = 0, total = 0;
+    for (let i = 0; i < d.n; i++) {
+      if (keep && !keep[i]) continue;
+      total++;
+      const x0 = bb ? bb.x0[i] : d.lon[i], x1 = bb ? bb.x1[i] : d.lon[i];
+      const y0 = bb ? bb.y0[i] : d.lat[i], y1 = bb ? bb.y1[i] : d.lat[i];
+      if (y1 < s || y0 > n) continue;
+      // the view may run past +-180 on a repeated world: test the unit shifted by whole worlds
+      if (!all && !(x1 >= w && x0 <= e) && !(x1 + 360 >= w && x0 + 360 <= e) && !(x1 - 360 >= w && x0 - 360 <= e)) continue;
+      mask[i] = 1; count++;
+    }
+    return count < total ? { mask, count } : null;
+  });
 
   /** the sections that start switched off (FacetConfig.startOff) */
   private readonly defaultOff: string[];

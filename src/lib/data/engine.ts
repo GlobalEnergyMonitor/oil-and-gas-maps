@@ -300,6 +300,7 @@ export class TrackerData {
     const ref = (c: string) => (core.has(c) ? `t.${q(c)}` : `d.${q(c)}`);
     const fields = new Set([...this.config.table.map(c => c.field), ...this.config.table.flatMap(c => (c.linkField ? [c.linkField] : []))]);
     const sel = [...fields].map(c => `${ref(c)} as ${q(c)}`);
+    sel.push('t.idx as __idx'); // lets the table keep only the rows in view or selected
     const order = sort ? `order by ${ref(sort.field)} ${sort.desc ? 'desc' : 'asc'}, t.idx` : 'order by t.idx';
     return this.db.query(
       `select ${sel.join(', ')} from t join detail d on t.idx = d.idx ${this.where(f, null, 't.')} ${order}`,
