@@ -25,6 +25,8 @@ export const config: MapConfig = {
   circles: { ...COMBINED_SHARED.circles, opacity: 0.72, paleRim: true, lowZoomFade: { minOpacity: 0.06, fullAt: 2000, fromZoom: 5, toZoom: 9 } },
   lines: { ...COMBINED_SHARED.lines, opacity: 0.6 },
   areaOpacity: 0.18,
+  // a clicked route or point lights up in the GEM site's orange, like the download button
+  highlightColor: '#FE4F2D',
   data: combinedData({ lines: true }),
   prep: combinedPrep([SOURCES.pipelines, SOURCES.oilPipelines, SOURCES.gogetAreas, SOURCES.gogetPoints, SOURCES.plants, SOURCES.lng], { lines: true }),
   // every tracker on, each legend section collapsed and named for what it holds rather than the tracker
