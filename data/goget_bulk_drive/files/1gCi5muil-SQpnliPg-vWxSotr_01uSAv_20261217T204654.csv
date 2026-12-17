@@ -1,0 +1,8 @@
+GOGET Name,GOGET Unit Type,GOGET Fuel Type,Subnational,Country/Area,Coordinates [ref],Latitude,Location accuracy,Longitude,Operator GEM Entity ID,Project Other IDs (to append),Status,Status [ref],Researcher,Date Last Researched,Research Status
+Kingston - Expand Operating,asset,gas,Louisiana,United States,sonris-gis-322360,32.21000,approximate,-93.71000,E100002021420,SONRIS: 4906_E1152,operating,SONRIS-OGDPM-2026,Scott Zimmerman,2026-12-17,updated
+Cotton Valley - Highmark,asset,gas,Louisiana,United States,sonris-gis-322360,32.84000,approximate,-93.37000,E100000192044,SONRIS: 2944_H230,operating,SONRIS-OGDPM-2026,Scott Zimmerman,2026-12-17,updated
+Red River-Bull Bayou - Azul Operating,asset,gas,Louisiana,United States,sonris-gis-322360,32.06000,approximate,-93.54000,E100000192232,SONRIS: 7651_A9566,operating,SONRIS-OGDPM-2026,Scott Zimmerman,2026-12-17,updated
+Lake Bistineau - Apex Natural Gas,asset,gas,Louisiana,United States,sonris-gis-322360,32.38000,approximate,-93.34000,E100002021422,SONRIS: 5096_A1169,operating,SONRIS-OGDPM-2026,Scott Zimmerman,2026-12-17,updated
+Mansfield - Apex Natural Gas,asset,gas,Louisiana,United States,sonris-gis-322360,32.04000,approximate,-93.74000,E100002021422,SONRIS: 6528_A1169,operating,SONRIS-OGDPM-2026,Scott Zimmerman,2026-12-17,updated
+Olla - J. P. Van Way,asset,oil and gas,Louisiana,United States,sonris-gis-322360,31.79000,approximate,-92.22000,E100000191530,SONRIS: 7130_6142,operating,SONRIS-OGDPM-2026,Scott Zimmerman,2026-12-17,updated
+Caspiana - Apex Natural Gas,asset,gas,Louisiana,United States,sonris-gis-322360,32.27000,approximate,-93.70000,E100002021422,SONRIS: 2360_A1169,operating,SONRIS-OGDPM-2026,Scott Zimmerman,2026-12-17,updated

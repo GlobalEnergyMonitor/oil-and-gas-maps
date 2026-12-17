@@ -1,0 +1,188 @@
+GEM location ID,Status,Substatus,Event Year,Event Month or Half Year,Notes,Status Datasource
+L100000314443,mothballed,,2025,,"SONRIS 2025: no 2025 production reported under 7651_B3480 (Brix); 7651_B348 is BMR Oil & Gas (below cutoff), wrongly on this unit",SONRIS-OGDPM-2026
+L100000316378,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 16_T287,SONRIS-OGDPM-2026
+L100000322920,mothballed,,2025,,"SONRIS 2025: old operator; its LUWs (3 kboe, 2025-01..2025-01) now reported by FONTAINEBLEAU OPERATING, LLC (below cutoff)",SONRIS-OGDPM-2026
+L100000315655,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 719_M4362,SONRIS-OGDPM-2026
+L100000315977,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 784_P203,SONRIS-OGDPM-2026
+L100000317634,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1163_C441,SONRIS-OGDPM-2026
+L100000315224,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1163_G2380,SONRIS-OGDPM-2026
+L100000315466,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1163_60005,SONRIS-OGDPM-2026
+L100000317732,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1163_S9226,SONRIS-OGDPM-2026
+L100000316574,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1163_60046,SONRIS-OGDPM-2026
+L100000316379,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1320_T287,SONRIS-OGDPM-2026
+L100000316435,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1336_T3580,SONRIS-OGDPM-2026
+L100000315462,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1408_60005,SONRIS-OGDPM-2026
+L100000317758,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1408_S9226,SONRIS-OGDPM-2026
+L100000314625,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1440_C441,SONRIS-OGDPM-2026
+L100000315471,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1440_60005,SONRIS-OGDPM-2026
+L100000316585,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1440_60046,SONRIS-OGDPM-2026
+L100000314620,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1464_C441,SONRIS-OGDPM-2026
+L100000315038,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1464_E4161,SONRIS-OGDPM-2026
+L100000315231,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1464_G2380,SONRIS-OGDPM-2026
+L100000315241,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1464_G104,SONRIS-OGDPM-2026
+L100000315454,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1464_60005,SONRIS-OGDPM-2026
+L100000317633,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1464_S9226,SONRIS-OGDPM-2026
+L100000317772,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1464_T4843,SONRIS-OGDPM-2026
+L100000315285,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1600_H172,SONRIS-OGDPM-2026
+L100000315283,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1616_H172,SONRIS-OGDPM-2026
+L100000314447,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1843_B3480,SONRIS-OGDPM-2026
+L100000317650,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1843_C441,SONRIS-OGDPM-2026
+L100000315223,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1843_G2380,SONRIS-OGDPM-2026
+L100000317644,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1843_S9226,SONRIS-OGDPM-2026
+L100000322823,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1843_T4843,SONRIS-OGDPM-2026
+L100000316573,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1843_60046,SONRIS-OGDPM-2026
+L100000317754,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1968_C441,SONRIS-OGDPM-2026
+L100000315233,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1968_G2380,SONRIS-OGDPM-2026
+L100000317646,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1968_S9226,SONRIS-OGDPM-2026
+L100000316584,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 1968_60046,SONRIS-OGDPM-2026
+L100000316377,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2000_T287,SONRIS-OGDPM-2026
+L100000315465,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2264_60005,SONRIS-OGDPM-2026
+L100000317762,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2264_S9226,SONRIS-OGDPM-2026
+L100000317643,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2332_C441,SONRIS-OGDPM-2026
+L100000315234,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2332_G2380,SONRIS-OGDPM-2026
+L100000316581,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2332_60046,SONRIS-OGDPM-2026
+L100000314403,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2360_B6986,SONRIS-OGDPM-2026
+L100000314619,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2360_C441,SONRIS-OGDPM-2026
+L100000315034,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2360_E4161,SONRIS-OGDPM-2026
+L100000315225,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2360_G2380,SONRIS-OGDPM-2026
+L100000315470,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2360_60005,SONRIS-OGDPM-2026
+L100000317735,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2360_S9226,SONRIS-OGDPM-2026
+L100000322839,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2360_T4843,SONRIS-OGDPM-2026
+L100000316264,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2368_S251,SONRIS-OGDPM-2026
+L100000314627,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2428_C441,SONRIS-OGDPM-2026
+L100000317739,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2584_C441,SONRIS-OGDPM-2026
+L100000315459,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2584_60005,SONRIS-OGDPM-2026
+L100000317740,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2584_S9226,SONRIS-OGDPM-2026
+L100000316400,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2584_T4843,SONRIS-OGDPM-2026
+L100000316588,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2584_60046,SONRIS-OGDPM-2026
+L100000316376,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2680_T287,SONRIS-OGDPM-2026
+L100000315949,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2840_P317,SONRIS-OGDPM-2026
+L100000322831,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2872_C441,SONRIS-OGDPM-2026
+L100000315457,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2872_60005,SONRIS-OGDPM-2026
+L100000317640,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2872_S9226,SONRIS-OGDPM-2026
+L100000316587,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 2872_60046,SONRIS-OGDPM-2026
+L100000317655,mothballed,,2025,,"SONRIS 2025: old operator; its LUWs (3 kboe, 2025-01..2025-01) now reported by TRI-STAR OPCO LLC (below cutoff)",SONRIS-OGDPM-2026
+L100000314402,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 3608_B6986,SONRIS-OGDPM-2026
+L100000314404,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 3608_B6985,SONRIS-OGDPM-2026
+L100000317759,mothballed,,2025,,"SONRIS 2025: old operator; its LUWs (60 kboe, 2025-01..2025-03) now reported by APEX NATURAL GAS, LLC (below cutoff)",SONRIS-OGDPM-2026
+L100000317737,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 3608_S9226,SONRIS-OGDPM-2026
+L100000317750,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 3608_T4843,SONRIS-OGDPM-2026
+L100000317706,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 3666_U047,SONRIS-OGDPM-2026
+L100000315204,mothballed,,2025,,"SONRIS 2025: old operator; its LUWs (22 kboe, 2025-01..2025-07) now reported by DUNN EXPLORATION COMPANY, LLC (below cutoff)",SONRIS-OGDPM-2026
+L100000314449,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 3998_B3480,SONRIS-OGDPM-2026
+L100000317636,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 3998_C441,SONRIS-OGDPM-2026
+L100000322847,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 3998_S9226,SONRIS-OGDPM-2026
+L100000316575,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 3998_60046,SONRIS-OGDPM-2026
+L100000316689,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4016_W216,SONRIS-OGDPM-2026
+L100000315965,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4154_P158,SONRIS-OGDPM-2026
+L100000315464,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4160_60005,SONRIS-OGDPM-2026
+L100000317751,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4166_C441,SONRIS-OGDPM-2026
+L100000315458,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4166_60005,SONRIS-OGDPM-2026
+L100000317651,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4166_S9226,SONRIS-OGDPM-2026
+L100000317647,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4160_S9226,SONRIS-OGDPM-2026
+L100000314626,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4313_C441,SONRIS-OGDPM-2026
+L100000315036,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4313_E4161,SONRIS-OGDPM-2026
+L100000315987,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4313_P6243,SONRIS-OGDPM-2026
+L100000314448,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4319_B3480,SONRIS-OGDPM-2026
+L100000317642,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4319_C441,SONRIS-OGDPM-2026
+L100000315229,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4319_G2380,SONRIS-OGDPM-2026
+L100000315455,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4319_60005,SONRIS-OGDPM-2026
+L100000317629,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4319_S9226,SONRIS-OGDPM-2026
+L100000316578,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4319_60046,SONRIS-OGDPM-2026
+L100000314301,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4365_B346,SONRIS-OGDPM-2026
+L100000315252,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4457_G7023,SONRIS-OGDPM-2026
+L100000322891,mothballed,,2025,,"SONRIS 2025: old operator; its LUWs (54 kboe, 2025-01..2025-10) now reported by HIGHMARK ENERGY OPERATING, LLC (below cutoff)",SONRIS-OGDPM-2026
+L100000316034,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4499_R3800,SONRIS-OGDPM-2026
+L100000317752,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4541_C441,SONRIS-OGDPM-2026
+L100000315227,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4541_G2380,SONRIS-OGDPM-2026
+L100000315463,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4541_60005,SONRIS-OGDPM-2026
+L100000317635,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4541_S9226,SONRIS-OGDPM-2026
+L100000322943,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4766_5066,SONRIS-OGDPM-2026
+L100000314622,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4780_C441,SONRIS-OGDPM-2026
+L100000315461,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4894_60005,SONRIS-OGDPM-2026
+L100000317736,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4894_S9226,SONRIS-OGDPM-2026
+L100000315230,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4906_G2380,SONRIS-OGDPM-2026
+L100000315469,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4906_60005,SONRIS-OGDPM-2026
+L100000317778,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4906_S9226,SONRIS-OGDPM-2026
+L100000315654,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 4965_M4362,SONRIS-OGDPM-2026
+L100000322921,mothballed,,2025,,"SONRIS 2025: old operator; its LUWs (5 kboe, 2025-01..2025-08) now reported by KEY OPERATING COMPANY (below cutoff)",SONRIS-OGDPM-2026
+L100000315501,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 5174_3179,SONRIS-OGDPM-2026
+L100000314936,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 5343_D104,SONRIS-OGDPM-2026
+L100000315677,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 5733_M325,SONRIS-OGDPM-2026
+L100000317658,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 6106_P9646,SONRIS-OGDPM-2026
+L100000314451,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 6156_B3480,SONRIS-OGDPM-2026
+L100000315460,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 6156_60005,SONRIS-OGDPM-2026
+L100000317733,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 6156_S9226,SONRIS-OGDPM-2026
+L100000317738,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 6528_C441,SONRIS-OGDPM-2026
+L100000316586,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 6528_60046,SONRIS-OGDPM-2026
+L100000316156,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 6530_G105,SONRIS-OGDPM-2026
+L100000315232,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 6562_G2380,SONRIS-OGDPM-2026
+L100000322851,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 6562_S9226,SONRIS-OGDPM-2026
+L100000322947,mothballed,,2025,,"SONRIS 2025: old operator; its LUWs (8 kboe, 2025-01..2025-04) now reported by SINGLE BARREL OIL AND GAS LLC (below cutoff)",SONRIS-OGDPM-2026
+L100000316303,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 6565_S5683,SONRIS-OGDPM-2026
+L100000314623,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 6688_C441,SONRIS-OGDPM-2026
+L100000322874,mothballed,,2025,,"SONRIS 2025: old operator; its LUWs (25 kboe, 2025-01..2025-04) now reported by TEXIAN OPERATING COMPANY, LLC (below cutoff)",SONRIS-OGDPM-2026
+L100000317757,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7185_C441,SONRIS-OGDPM-2026
+L100000317734,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7185_S9226,SONRIS-OGDPM-2026
+L100000316582,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7185_60046,SONRIS-OGDPM-2026
+L100000317726,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7309_R4663,SONRIS-OGDPM-2026
+L100000315947,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7381_P317,SONRIS-OGDPM-2026
+L100000314444,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7405_B3480,SONRIS-OGDPM-2026
+L100000314624,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7405_C441,SONRIS-OGDPM-2026
+L100000315235,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7405_G2380,SONRIS-OGDPM-2026
+L100000322828,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7405_S9226,SONRIS-OGDPM-2026
+L100000316580,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7405_60046,SONRIS-OGDPM-2026
+L100000322937,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7591_W168,SONRIS-OGDPM-2026
+L100000315948,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7656_P317,SONRIS-OGDPM-2026
+L100000317730,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7644_C441,SONRIS-OGDPM-2026
+L100000315468,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7644_60005,SONRIS-OGDPM-2026
+L100000317731,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7644_S9226,SONRIS-OGDPM-2026
+L100000316577,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7644_60046,SONRIS-OGDPM-2026
+L100000314617,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7651_C441,SONRIS-OGDPM-2026
+L100000317776,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7651_E4161,SONRIS-OGDPM-2026
+L100000315222,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7651_G2380,SONRIS-OGDPM-2026
+L100000315240,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7651_G104,SONRIS-OGDPM-2026
+L100000315453,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7651_60005,SONRIS-OGDPM-2026
+L100000317767,mothballed,,2025,,"SONRIS 2025: old operator; its LUWs (66 kboe, 2025-01..2025-03) now reported by APEX NATURAL GAS, LLC (below cutoff)",SONRIS-OGDPM-2026
+L100000317638,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7651_S9226,SONRIS-OGDPM-2026
+L100000316399,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7651_T4843,SONRIS-OGDPM-2026
+L100000316572,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7651_60046,SONRIS-OGDPM-2026
+L100000316036,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7806_R3800,SONRIS-OGDPM-2026
+L100000316090,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7806_R6463,SONRIS-OGDPM-2026
+L100000317630,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7870_S9226,SONRIS-OGDPM-2026
+L100000315456,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 7870_60005,SONRIS-OGDPM-2026
+L100000316834,mothballed,,2025,,"SONRIS 2025: old operator; its LUWs (111 kboe, 2025-01..2025-10) now reported by HIGHMARK ENERGY OPERATING, LLC (below cutoff)",SONRIS-OGDPM-2026
+L100000322887,mothballed,,2025,,"SONRIS 2025: old operator; its LUWs (52 kboe, 2025-01..2025-10) now reported by HIGHMARK ENERGY OPERATING, LLC (below cutoff)",SONRIS-OGDPM-2026
+L100000322822,mothballed,,2025,,"SONRIS 2025: old operator; its LUWs (1,474 kboe, 2025-01..2025-03) now reported by APEX NATURAL GAS, LLC -> L100001081992",SONRIS-OGDPM-2026
+L100000314446,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8270_B3480,SONRIS-OGDPM-2026
+L100000322861,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8270_C441,SONRIS-OGDPM-2026
+L100000316380,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8270_T287,SONRIS-OGDPM-2026
+L100000316037,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8318_R3800,SONRIS-OGDPM-2026
+L100000315226,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8358_G2380,SONRIS-OGDPM-2026
+L100000317748,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8358_S9226,SONRIS-OGDPM-2026
+L100000314450,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8575_B3480,SONRIS-OGDPM-2026
+L100000322857,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8575_C441,SONRIS-OGDPM-2026
+L100000322833,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8575_E4161,SONRIS-OGDPM-2026
+L100000315467,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8575_60005,SONRIS-OGDPM-2026
+L100000317764,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8575_S9226,SONRIS-OGDPM-2026
+L100000317761,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8871_C441,SONRIS-OGDPM-2026
+L100000322825,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8871_S9226,SONRIS-OGDPM-2026
+L100000316035,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8891_R3800,SONRIS-OGDPM-2026
+L100000314621,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8918_C441,SONRIS-OGDPM-2026
+L100000315242,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8918_G104,SONRIS-OGDPM-2026
+L100000317775,mothballed,,2025,,"SONRIS 2025: old operator; its LUWs (43 kboe, 2025-01..2025-03) now reported by APEX NATURAL GAS, LLC (below cutoff)",SONRIS-OGDPM-2026
+L100000316583,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8918_60046,SONRIS-OGDPM-2026
+L100000315976,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8956_P203,SONRIS-OGDPM-2026
+L100000316123,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8966_S410,SONRIS-OGDPM-2026
+L100000314445,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8996_B3480,SONRIS-OGDPM-2026
+L100000317637,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8996_C441,SONRIS-OGDPM-2026
+L100000316579,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 8996_60046,SONRIS-OGDPM-2026
+L100000317696,mothballed,,2025,,"SONRIS 2025: old operator; its LUWs (11 kboe, 2025-01..2025-03) now reported by DRAKE PETROLEUM, LLC (below cutoff)",SONRIS-OGDPM-2026
+L100000315971,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 9041_P297,SONRIS-OGDPM-2026
+L100000322870,mothballed,,2025,,"SONRIS 2025: old operator; its LUWs (60 kboe, 2025-01..2025-10) now reported by HIGHMARK ENERGY OPERATING, LLC (below cutoff)",SONRIS-OGDPM-2026
+L100000322942,mothballed,,2025,,"SONRIS 2025: old operator; its LUWs (20 kboe, 2025-01..2025-10) now reported by COAST EXPLORATION & PRODUCTION LLC (below cutoff)",SONRIS-OGDPM-2026
+L100000317747,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 9803_C441,SONRIS-OGDPM-2026
+L100000315228,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 9803_G2380,SONRIS-OGDPM-2026
+L100000317632,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 9803_S9226,SONRIS-OGDPM-2026
+L100000316576,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 9803_60046,SONRIS-OGDPM-2026
+L100000315656,mothballed,,2025,,SONRIS 2025: no 2025 production reported under 9806_M4362,SONRIS-OGDPM-2026
