@@ -128,7 +128,7 @@ export const PIPELINE_SHARED = {
   },
   view: { projection: 'mercator', center: [0, 20], spin: false },
   labelMinZoom: 9,
-  interim: { title: 'Interim map', downloadNoun: 'routes' },
+  interim: { title: 'Unofficial map', downloadNoun: 'routes' },
   // magenta: unlike GEM orange, it matches no status colour
   highlightColor: '#FF00FF',
   hover: {

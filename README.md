@@ -44,7 +44,7 @@ So the data is a snapshot taken when the site was built, not read live. Every da
 
 ## What the maps do
 
-- a red "Interim map" banner with the last-updated time and time zone
+- a red "Unofficial map" banner with the last-updated time and time zone
 - download buttons: all routes or data (the source file, byte for byte), the filtered set, and the selected set, with the last-updated time in the file name
 - shift-click, cmd-click or ctrl-click to gather several pipelines into a selection; a plain click selects what it lands on; a click on empty map clears it
 - right-click anywhere for the coordinates under the pointer, with a copy button, and a coordinates row in the cards for assets that are a single point (`lat, lon` at 5 decimal places)
@@ -137,7 +137,7 @@ The daily `build map data` workflow (`.github/workflows/build-map-data.yml`, 06:
 
 When a new upload week starts, add its folder id to `FOLDERS` in `Code.gs` (here and in the Apps Script project).
 
-**The explore-oil-and-gas map** is the gpt map dressed for the oil and gas landing page: gas, oil and NGL pipelines only, one status list, and under it a switch each for Gas and for Oil and NGL (opening Oil and NGL gives a checkbox for each). Its config builds on `trackers/gpt/config.ts`, so it has the same sources and the same fuel rule. It sets `hide` to leave out the panel title, the interim-map banner with the last-updated time, and the map menu; the download buttons stay, styled orange like the GEM website's (`siteButtons`). Until December 2026 it showed every oil and gas tracker.
+**The explore-oil-and-gas map** is the gpt map dressed for the oil and gas landing page: gas, oil and NGL pipelines only, one status list, and under it a switch each for Gas and for Oil and NGL (opening Oil and NGL gives a checkbox for each). Its config builds on `trackers/gpt/config.ts`, so it has the same sources and the same fuel rule. It sets `hide` to leave out the panel title, the unofficial-map banner with the last-updated time, and the map menu; the download buttons stay, styled orange like the GEM website's (`siteButtons`). Until December 2026 it showed every oil and gas tracker.
 
 **The ggit-goit-goget-gogpt map** is every oil and gas tracker on one map: the ggit-goget-gogpt map plus the GOIT oil and NGL pipelines from `trackers/goit/`. It has no data files of its own. The two pipeline files carry no `Tracker` property, so prep labels a line GGIT when its `Fuel` is gas and GOIT otherwise (`tracker` in `combinedPrep`). The two pipeline trackers share the status colors and get a legend section each.
 
@@ -159,7 +159,7 @@ so regenerating them updates both maps — plus two committed files of its own:
 
 Units aren't merged: a project's units (the features sharing a wiki page) are counted individually and listed in its card, as a pie when their statuses differ.
 
-On the combined maps each tracker has its own legend section with a switch that shows or hides that tracker (`scope` on a facet, see `sections()` in `src/lib/combined.ts`), and a status tick in one section leaves the other trackers alone. Every tracker is switched on at load.
+On the combined maps each tracker has its own legend section with a switch that shows or hides that tracker (`scope` on a facet, see `sections()` in `src/lib/combined.ts`; the GPT (liquids) section also has a switch each for Oil and NGL, `split` on the facet), and a status tick in one section leaves the other trackers alone. Every tracker is switched on at load.
 
 Because all the points share one status palette, **shape carries the tracker**: power plants are squares, LNG terminals triangles, extraction-area centroids circles (`shapes` in `src/lib/combined.ts`). Shaped markers are all one size, since nameplate MW and LNG throughput aren't comparable to boe/d. The builders' `CapacityMapScale` only weighs the slices of a mixed marker, and the real figures stay in `Capacity`/`CapacityUnits`, which is what the cards, the table and the downloads report.
 

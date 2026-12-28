@@ -57,7 +57,7 @@ export function sections(on: string[], which: ('GGIT' | 'GOIT' | 'GOGET' | 'GOGP
   const all: Record<string, FacetConfig> = {
     GGIT: { key: 'pipelines', field: 'Status', label: 'GPT (gas)', shape: 'line',
       values: ['operating', 'construction', 'proposed', 'shelved', 'mothballed', 'cancelled', 'retired', 'idle', 'idled', 'mixed status'] },
-    GOIT: { key: 'oil-pipelines', field: 'Status', label: 'GPT (liquids)', shape: 'line',
+    GOIT: { key: 'oil-pipelines', field: 'Status', label: 'GPT (liquids)', shape: 'line', split: { field: 'Fuel', values: ['Oil', 'NGL'] },
       values: ['operating', 'construction', 'proposed', 'shelved', 'mothballed', 'cancelled', 'retired', 'idle', 'idled'] },
     GOGET: { key: 'extraction', field: 'Status', label: 'GOGET', shape: 'circle', values: GOGET_STATUSES },
     GOGPT: { key: 'plants', field: 'Status', label: 'GOGPT', shape: 'square',
@@ -71,7 +71,8 @@ export function sections(on: string[], which: ('GGIT' | 'GOIT' | 'GOGET' | 'GOGP
 /** a plain number, else blank */
 const numberOrBlank = (v: string) => (/^-?\d+(\.\d+)?$/.test(v.trim()) ? v.trim() : '');
 
-export function combinedPrep(source: string[], opts: { lines: boolean }): PrepConfig {
+/** `liquids`: the map has the GPT (liquids) section, whose Oil and NGL switches need the fuel in the core file */
+export function combinedPrep(source: string[], opts: { lines: boolean; liquids?: boolean }): PrepConfig {
   return {
     source,
     keep: gptOnly,
@@ -99,7 +100,7 @@ export function combinedPrep(source: string[], opts: { lines: boolean }): PrepCo
       year_s: ['StartYear1'],
       fuel_s: ['Carries'],
     },
-    core: ['Status', 'tracker'],
+    core: ['Status', 'tracker', ...(opts.liquids ? ['Fuel'] : [])],
     sortBy: ['tracker', 'CountriesOrAreas', 'project', 'ProjectID'],
     drop: ['project', 'scale', 'unit_s', 'operator_s'],
     ...(opts.lines ? { lines: { simplify: 0, decimals: 6, preview: { simplify: 1e-3, decimals: 4 } } } : {}),
@@ -150,7 +151,7 @@ export const COMBINED_SHARED = {
   plantLabel: { one: 'project', many: 'projects' },
   detail: COMBINED_DETAIL,
   // not only pipeline routes, so the buttons say 'data'; the full download says 'all data'
-  interim: { title: 'Interim map', downloadNoun: 'data', downloadAllLabel: 'Download all data' },
+  interim: { title: 'Unofficial map', downloadNoun: 'data', downloadAllLabel: 'Download all data' },
   searchIn: {
     'Name': ['name_s'],
     'Project ID': ['id_s'],

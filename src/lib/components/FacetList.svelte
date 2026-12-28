@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { TrackerState } from '../state.svelte';
   import type { FacetConfig } from '../config';
+  import { splitKey } from '../data/engine';
   import { fmtInt, fmtGw } from '../format';
   let { tracker, facet }: { tracker: TrackerState; facet: FacetConfig } = $props();
   // the tracker (and its config) is fixed for the page's lifetime
@@ -69,6 +70,18 @@
   </header>
   {#if open}
     <div {id} class:off>
+      {#if facet.split}
+        <div class="split" role="group" aria-label={`Show within ${facet.label}`}>
+          {#each facet.split.values as v (v)}
+            {@const hidden = tracker.isOff(splitKey(facet, v))}
+            <label class="switch part" class:hidden title={hidden ? `Show ${v}` : `Hide ${v}`}>
+              <input type="checkbox" role="switch" checked={!hidden} disabled={off} aria-label={`Show ${v} in ${facet.label}`} onchange={e => tracker.setOff(splitKey(facet, v), !e.currentTarget.checked)} />
+              <span class="part-name">{v}</span>
+              <span class="track" aria-hidden="true"></span>
+            </label>
+          {/each}
+        </div>
+      {/if}
       {#if facet.searchable}
         <input class="filter" type="search" bind:value={filter} placeholder={`Find ${facet.label.toLowerCase()}`} aria-label={`Find ${facet.label}`} />
       {/if}
@@ -109,9 +122,16 @@
   .switch input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
   .track { width: 1.9rem; height: 1.05rem; border-radius: 999px; background: var(--gem-grey); transition: background 0.15s; position: relative; }
   .track::after { content: ''; position: absolute; top: 2px; left: 2px; width: calc(1.05rem - 4px); height: calc(1.05rem - 4px); border-radius: 50%; background: var(--gem-white); transition: transform 0.15s; }
-  .switch input:checked + .track { background: var(--interactive); }
-  .switch input:checked + .track::after { transform: translateX(0.85rem); }
-  .switch input:focus-visible + .track { outline: 2px solid var(--highlight); outline-offset: 1px; }
+  .switch input:checked ~ .track { background: var(--interactive); }
+  .switch input:checked ~ .track::after { transform: translateX(0.85rem); }
+  .switch input:focus-visible ~ .track { outline: 2px solid var(--highlight); outline-offset: 1px; }
+  /* the parts of a section: equal shares of the list's full width */
+  .split { display: flex; gap: 0.4rem; margin: 0.35rem 0 0.4rem; }
+  .part { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: space-between; padding: 0.3rem 0.45rem; border: 1px solid var(--border); border-radius: 5px; }
+  .part:hover { border-color: var(--interactive); }
+  .switch.part input { position: absolute; }
+  .part-name { font-weight: 475; }
+  .part.hidden .part-name { color: var(--text-muted); }
   header { display: flex; align-items: center; justify-content: space-between; }
   .toggle {
     background: none; border: 0; padding: 0.15rem 0; cursor: pointer; color: var(--gem-midnight);

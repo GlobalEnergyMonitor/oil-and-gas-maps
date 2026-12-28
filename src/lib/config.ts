@@ -107,6 +107,9 @@ export interface FacetConfig {
    *  `value` and leaves the rest alone, and it has a switch that shows or hides them all. Several such
    *  facets share one status column, one per tracker on a combined map. */
   scope?: { field: string; value: string };
+  /** with scope: a switch each, side by side above the list, for kinds of unit within the section. A unit whose
+   *  `field` (a core column) is a switched-off value is hidden, and the list counts what is left. */
+  split?: { field: string; values: string[] };
   /** with scope: start switched off */
   startOff?: boolean;
   /** with scope: the marker these units are drawn with, shown beside the title */

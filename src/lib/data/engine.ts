@@ -19,7 +19,7 @@ export interface Filters {
   searchIn: string[] | null;
   /** start years [from, to], inclusive; null = no filter */
   years: [number, number] | null;
-  /** keys of section facets (FacetConfig.scope) switched off: their units are hidden */
+  /** keys of section facets (FacetConfig.scope) switched off, and splitKey()s of their parts: their units are hidden */
   off: string[];
 }
 
@@ -36,6 +36,9 @@ export interface Counts {
 }
 
 export type Row = Record<string, string | number | boolean | null>;
+
+/** the key in Filters.off of one part of a section (FacetConfig.split) */
+export const splitKey = (facet: FacetConfig, value: string) => `${facet.key}/${value}`;
 
 const q = (name: string) => `"${name.replaceAll('"', '""')}"`;
 const lit = (v: string) => `'${v.replaceAll("'", "''")}'`;
@@ -203,6 +206,9 @@ export class TrackerData {
       // a section's own units, in SQL: everything else is none of its business
       const others = facet.scope ? `${alias}${q(facet.scope.field)} <> ${lit(facet.scope.value)}` : '';
       if (facet.key !== skip && facet.scope && f.off?.includes(facet.key)) { c.push(others); continue; }
+      // a section's parts that are off also leave its own counts, so this comes before `skip`
+      const parts = facet.split?.values.filter(v => f.off?.includes(splitKey(facet, v)));
+      if (parts?.length) c.push(`(${others} or ${alias}${q(facet.split!.field)} not in (${parts.map(lit).join(', ')}))`);
       if (facet.key === skip || !vs?.length) continue;
       const list = vs.map(lit).join(', ');
       const side = this.side(facet);

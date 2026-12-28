@@ -10,7 +10,7 @@ export const config: MapConfig = {
   slug: 'ggit-goit-goget-gogpt',
   title: 'GPT (gas) + GPT (liquids) + GOGET + GOGPT + GGIT (LNG terminals)',
   data: combinedData({ lines: true }),
-  prep: combinedPrep([SOURCES.pipelines, SOURCES.oilPipelines, SOURCES.gogetAreas, SOURCES.gogetPoints, SOURCES.plants, SOURCES.lng], { lines: true }),
+  prep: combinedPrep([SOURCES.pipelines, SOURCES.oilPipelines, SOURCES.gogetAreas, SOURCES.gogetPoints, SOURCES.plants, SOURCES.lng], { lines: true, liquids: true }),
   facets: [...sections(['GGIT', 'GOIT', 'GOGET', 'GOGPT', 'GGIT-LNG'], ['GGIT', 'GOIT', 'GOGET', 'GOGPT', 'GGIT-LNG']), ...GEO_FACETS],
   table: MIXED_TABLE,
 };

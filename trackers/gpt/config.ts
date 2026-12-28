@@ -7,7 +7,7 @@ import { SOURCES } from '../../src/lib/combined.ts';
 export const config: MapConfig = {
   ...PIPELINE_SHARED,
   slug: 'gpt',
-  title: 'GPT (pipelines)',
+  title: 'GPT',
   data: PIPELINE_DATA,
   prep: { ...pipelinePrep('goit_map_latest.geojson'), source: [SOURCES.pipelines, SOURCES.oilPipelines], keep: gptOnly },
   color: { field: 'Status', label: 'Status', values: { ...PIPELINE_COLORS, 'mixed status': '#8f8f8e' } },
