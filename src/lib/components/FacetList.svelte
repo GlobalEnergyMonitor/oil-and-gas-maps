@@ -13,11 +13,15 @@
   const values = $derived(tracker.data?.facetValues[facet.key] ?? []);
   const counts = $derived(tracker.counts?.facets[facet.key]);
   const ticked = $derived(tracker.filters.facets[facet.key] ?? []);
-  const colors = $derived(facet.field === config.color.field ? config.color.values : null);
+  const colors = $derived(facet.field === tracker.color.field || facet.key === tracker.color.facet ? tracker.color.values : null);
   const shown = $derived.by(() => {
     const f = filter.trim().toLowerCase();
     return f ? values.filter(v => (facet.labels?.[v] ?? v).toLowerCase().includes(f)) : values;
   });
+  // products under a group (facet.parents): a ticked group covers its products
+  const parentOf = (v: string) => facet.parents?.[v];
+  const covered = (v: string) => { const p = parentOf(v); return !!p && ticked.includes(p); };
+  const colorOf = (v: string) => colors?.[v] ?? colors?.[parentOf(v) ?? ''] ?? tracker.color.other ?? '#8f8f8e';
   const id = $derived(`facet-${facet.key}`);
   // a section for one kind of unit (facet.scope) has a switch that shows or hides all of them
   const off = $derived(!!facet.scope && tracker.isOff(facet.key));
@@ -71,11 +75,12 @@
       <ul class:scroll={facet.searchable} onscroll={hideName}>
         {#each shown as v (v)}
           {@const c = counts?.get(v)}
-          {@const on = ticked.includes(v)}
-          <li class:zero={counts && !c && !on}>
-            <label class:nocap={!showCap} onmouseenter={showName} onmouseleave={hideName}>
-              <input type="checkbox" checked={on} onchange={() => tracker.toggle(facet.key, v)} />
-              {#if bars}<span class="bar" class:tint={!colors} style:background={colors ? (colors[v] ?? config.color.other ?? '#8f8f8e') : null} style:width={`${barMax > 0 ? (measure(v) / barMax) * 100 : 0}%`}></span>{/if}
+          {@const inGroup = covered(v)}
+          {@const on = inGroup || ticked.includes(v)}
+          <li class:zero={counts && !c && !on} class:child={!!parentOf(v)}>
+            <label class:nocap={!showCap} class:covered={inGroup} title={inGroup ? `Included in ${parentOf(v)}` : null} onmouseenter={showName} onmouseleave={hideName}>
+              <input type="checkbox" checked={on} disabled={inGroup} onchange={() => tracker.toggle(facet.key, v)} />
+              {#if bars}<span class="bar" class:tint={!colors} style:background={colors ? colorOf(v) : null} style:width={`${barMax > 0 ? (measure(v) / barMax) * 100 : 0}%`}></span>{/if}
               <span class="name">{facet.labels?.[v] ?? v}</span>
               <span class="n">{counts ? fmtInt(c?.units ?? 0) : ''}</span>
               {#if showCap}<span class="mw">{counts ? fmtGw(c?.mw ?? 0, config.capacityUnit) : ''}</span>{/if}
@@ -133,6 +138,9 @@
   label.nocap { grid-template-columns: auto 1fr auto; }
   .name { font-weight: 475; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .n, .mw { font-variant-numeric: tabular-nums; text-align: right; font-size: 0.86rem; white-space: nowrap; }
+  .child { padding-left: 1.15rem; }
+  .child .name { font-weight: 400; }
+  label.covered { cursor: default; }
   .zero { color: var(--text-muted); }
   .zero input { opacity: 0.45; }
   .none { color: var(--text-muted); font-size: 0.9rem; padding: 0.2rem; }

@@ -169,7 +169,7 @@
   {/if}
 {/snippet}
 {#snippet statusDot(r: Row)}
-  {#if config.color.field === config.fields.status}<span class="dot" style:background={config.color.values[String(r[config.fields.status])] ?? config.color.other ?? '#8f8f8e'}></span>{' '}{/if}
+  {#if tracker.color.field === config.fields.status}<span class="dot" style:background={config.color.values[String(r[config.fields.status])] ?? config.color.other ?? '#8f8f8e'}></span>{' '}{/if}
 {/snippet}
 
 {#if sel}

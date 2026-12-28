@@ -84,7 +84,7 @@ export class TrackerData {
 
   /** load the core file; the detail file starts loading once `loadDetail()` is called */
   static async open(config: MapConfig): Promise<TrackerData> {
-    const sides = (['countries', 'regions'] as const).filter(t => config.data[t]).map(t => [t, fetchData(dataUrl(config, t))] as const);
+    const sides = (['countries', 'regions', 'tags'] as const).filter(t => config.data[t]).map(t => [t, fetchData(dataUrl(config, t))] as const);
     const [db, buf] = await Promise.all([Facetful.open(), fetchData(dataUrl(config, 'core'))]);
     await db.load('core', buf);
     for (const [t, p] of sides) await db.load(t, await p);
@@ -329,8 +329,9 @@ export function searchTerms(f: Filters): string[] {
 const YEARS = '\0years';
 
 /** the side table a facet reads, when its units can have several values (cross-border units) */
-function sideTable(config: MapConfig, facet: FacetConfig): 'countries' | 'regions' | null {
+function sideTable(config: MapConfig, facet: FacetConfig): 'countries' | 'regions' | 'tags' | null {
   if (facet.field === 'country' && config.data.countries) return 'countries';
   if (facet.field === 'region' && config.data.regions) return 'regions';
+  if (facet.field === 'tag' && config.data.tags) return 'tags';
   return null;
 }

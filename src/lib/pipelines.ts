@@ -4,6 +4,7 @@
 // Both read the data-team handoff schema (PipelineName, Status, Wiki, CapacityBOEd, ...) that
 // goit-ggit-data-ops commits into trackers/goit/ and trackers/ggit/.
 import type { MapConfig, PrepConfig, DetailItem, TableColumn } from './config.ts';
+import { fuelGroup, fuelTags, fuelText } from './fuels.ts';
 
 export const MAP_DATA = 'https://raw.githubusercontent.com/GlobalEnergyMonitor/oil-and-gas-maps/main/trackers';
 
@@ -51,15 +52,19 @@ export function pipelinePrep(file: string): PrepConfig {
     derive: {
       pipeline: get => get('Wiki').trim() || get('ProjectID').trim(),
       boed: get => numberOrBlank(get('CapacityBOEd')),
+      Carries: fuelText,
+      FuelColor: fuelGroup,
     },
+    tags: fuelTags,
     country: { field: 'CountriesOrAreas', sep: ';' },
     search: {
       name_s: ['PipelineName'],
       id_s: ['ProjectID'],
       company_s: ['Owner', 'Parent'],
       year_s: ['StartYear1'],
+      fuel_s: ['Carries'],
     },
-    core: ['Status', 'Fuel'],
+    core: ['Status', 'Fuel', 'FuelColor'],
     sortBy: ['StartCountryOrArea', 'pipeline', 'ProjectID'],
     drop: ['pipeline'],
     // researchers check routes on these maps: keep every vertex (0 only drops points on a straight run)
@@ -76,6 +81,7 @@ export const PIPELINE_TABLE: TableColumn[] = [
   { field: 'Owner', label: 'Owner' },
   { field: 'Parent', label: 'Parent' },
   { field: 'Status', label: 'Status' },
+  { field: 'Carries', label: 'Fuel' },
   { field: 'CountriesOrAreas', label: 'Country/Area(s)' },
   { field: 'StartState/Province', label: 'Subnational unit (province/state)' },
   { field: 'Capacity', label: 'Capacity', align: 'right' },
@@ -86,6 +92,7 @@ export const PIPELINE_TABLE: TableColumn[] = [
 export const PIPELINE_DETAIL: DetailItem[] = [
   { field: 'PipelineName', display: 'heading' },
   { field: 'SegmentName', display: 'subheading' },
+  { field: 'Carries', display: 'join', label: ['Fuel', 'Fuels'] },
   { field: 'StartLocation', display: 'location' },
   { field: 'EndLocation', display: 'location' },
   { field: 'Owner', display: 'text', label: 'Owner' },
@@ -129,6 +136,7 @@ export const PIPELINE_SHARED = {
     id: 'ProjectID',
     idLabel: 'ProjectID',
     fields: [
+      { field: 'Carries', label: 'Fuel' },
       { field: 'RouteAccuracy', label: 'Route accuracy' },
       { field: 'RouteCreator', label: 'Route creator' },
     ],
@@ -140,6 +148,7 @@ export const PIPELINE_SHARED = {
     'Project ID': ['id_s'],
     'Companies': ['company_s'],
     'Start Year': ['year_s'],
+    'Fuel': ['fuel_s'],
   },
   hitArea: 5,
 } satisfies Partial<MapConfig>;
@@ -151,6 +160,7 @@ export const PIPELINE_DATA = {
   detail: 'detail.facetful',
   countries: 'countries.facetful', // pipelines cross borders
   regions: 'regions.facetful',
+  tags: 'tags.facetful', // what each segment carries: a mixed line counts under every fuel
   lines: 'lines.geojson',
   linesPreview: 'lines-preview.geojson',
   kept: 'source.geojson',

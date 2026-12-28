@@ -101,6 +101,10 @@ export class TrackerState {
     this.filters.off = [...this.defaultOff];
   }
 
+  /** colour the lines by config.colorAlt rather than config.color */
+  altColor = $state(false);
+  get color() { return this.altColor && this.config.colorAlt ? this.config.colorAlt : this.config.color; }
+
   isOff(key: string) { return this.filters.off.includes(key); }
   /** a section's switch: show or hide all of its units */
   setOff(key: string, off: boolean) {
@@ -139,8 +143,10 @@ export class TrackerState {
   toggle(key: string, value: string) {
     const cur = this.filters.facets[key] ?? [];
     const on = !cur.includes(value);
-    this.filters.facets[key] = on ? [...cur, value] : cur.filter(v => v !== value);
-    this.changed(on && this.config.facets.find(f => f.key === key)?.fitOnSelect ? key : null);
+    const facet = this.config.facets.find(f => f.key === key);
+    // a ticked group covers its products, so their own ticks go
+    this.filters.facets[key] = on ? [...cur.filter(v => facet?.parents?.[v] !== value), value] : cur.filter(v => v !== value);
+    this.changed(on && facet?.fitOnSelect ? key : null);
   }
 
   clearFacet(key: string) {

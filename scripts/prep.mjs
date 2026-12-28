@@ -162,6 +162,9 @@ if (config.startYear && !P.startYear) console.warn(`note: config.startYear needs
 // ---- sort, ids ----
 const sortIdx = P.sortBy.map(col);
 rows.sort((a, b) => { for (const i of sortIdx) { const c = a[i] < b[i] ? -1 : a[i] > b[i] ? 1 : 0; if (c) return c; } return 0; });
+// a unit's tags (prep.tags), read like a derived column
+const tagAt = new Map(header.map((h, j) => [h, j]));
+const tagsOf = P.tags ? rows.map(r => P.tags((c, optional = false) => { const j = tagAt.get(c); if (j === undefined) { if (optional) return ''; throw new Error(`tags: no column "${c}"`); } return r[j] ?? ''; })) : null;
 const pidOf = new Map();
 const pid = rows.map(r => { const key = r[iPid] || r; let p = pidOf.get(key); if (p === undefined) pidOf.set(key, p = pidOf.size); return p; });
 const multiCountry = rows.some(r => countriesOf(r).length > 1);
@@ -203,10 +206,11 @@ const detail = [['idx', ...keep.map(k => k[0])], ...rows.map((r, i) => [i, ...ke
 const files = { core, detail };
 if (multiCountry) files.countries = [['idx', 'country', 'region'], ...rows.flatMap((r, i) => countriesOf(r).map(c => [i, c, regionOf.get(c) ?? NO_REGION]))];
 if (multiRegion) files.regions = [['idx', 'region'], ...rows.flatMap((r, i) => regionsOf(r).map(g => [i, g]))];
+if (tagsOf) files.tags = [['idx', 'tag'], ...tagsOf.flatMap((ts, i) => ts.map(t => [i, t]))];
 
 const facetful = join(ROOT, 'node_modules/facetful/bin/facetful.mjs');
 // compressed copies from an earlier `npm run upload --dry-run` would be served instead of the new files
-for (const ext of ['gz', 'br']) for (const f of ['core.facetful', 'detail.facetful', 'countries.facetful', 'regions.facetful', 'outlines.geojson', 'lines.geojson', 'lines-preview.geojson', 'areas.geojson', 'source.geojson', 'manifest.json'])
+for (const ext of ['gz', 'br']) for (const f of ['core.facetful', 'detail.facetful', 'countries.facetful', 'regions.facetful', 'tags.facetful', 'outlines.geojson', 'lines.geojson', 'lines-preview.geojson', 'areas.geojson', 'source.geojson', 'manifest.json'])
   if (existsSync(join(out, `${f}.${ext}`))) rmSync(join(out, `${f}.${ext}`));
 const manifest = { slug, release: config.release, source: src, rows: rows.length, plants: pidOf.size, multiCountry, multiRegion,
   startYear: startYear ? { coverage: +startYear.coverage.toFixed(3) } : null, built: new Date().toISOString(),
@@ -247,18 +251,21 @@ if (Boolean(outlineFeatures.length) !== Boolean(config.data.outlines))
   console.warn(`note: ${outlineFeatures.length ? 'outlines were written; add data.outlines' : 'no outlines; data.outlines is unused'} in trackers/${slug}/config.ts`);
 if (lines) {
   const iColor = col(config.color.field), iName = col(config.fields.name);
+  // the second colouring's value (config.colorAlt)
+  const iAlt = config.colorAlt ? col(config.colorAlt.field) : -1;
+  const lineCols = ['i', 'c', 'w', 'n', ...(iAlt >= 0 ? ['a'] : [])];
   const features = [];
   let vertices = 0;
   lines.forEach((g, i) => {
     if (!g) return;
     vertices += JSON.stringify(g.coordinates).split('],[').length;
     const cap = +rows[i][iCap];
-    features.push({ type: 'Feature', geometry: g, properties: { i, c: rows[i][iColor], w: cap > 0 ? cap : 0, n: rows[i][iName] } });
+    features.push({ type: 'Feature', geometry: g, properties: { i, c: rows[i][iColor], w: cap > 0 ? cap : 0, n: rows[i][iName], ...(iAlt >= 0 ? { a: rows[i][iAlt] } : {}) } });
   });
   const file = join(out, 'lines.geojson');
   writeFileSync(file, JSON.stringify({ type: 'FeatureCollection', features }));
   const bytes = readFileSync(file).byteLength;
-  manifest.files.lines = { file: 'lines.geojson', rows: features.length, columns: ['i', 'c', 'w', 'n'], bytes };
+  manifest.files.lines = { file: 'lines.geojson', rows: features.length, columns: lineCols, bytes };
   console.log(`lines.geojson  ${features.length} lines  ~${vertices} vertices  ${(bytes / 2 ** 20).toFixed(1)} MB`);
   if (P.lines.preview) {
     // a light copy the map draws first, while the full-detail lines above are still on their way
@@ -266,7 +273,7 @@ if (lines) {
     const pf = join(out, 'lines-preview.geojson');
     writeFileSync(pf, JSON.stringify({ type: 'FeatureCollection', features: light }));
     const pb = readFileSync(pf).byteLength;
-    manifest.files.linesPreview = { file: 'lines-preview.geojson', rows: light.length, columns: ['i', 'c', 'w', 'n'], bytes: pb };
+    manifest.files.linesPreview = { file: 'lines-preview.geojson', rows: light.length, columns: lineCols, bytes: pb };
     console.log(`lines-preview.geojson  ${light.length} lines  ${(pb / 2 ** 20).toFixed(1)} MB`);
   }
 }
@@ -289,6 +296,7 @@ if (P.keepSource) {
 }
 if (Boolean(lines) !== Boolean(config.data.lines)) console.warn(`note: ${lines ? 'lines were written; add data.lines' : 'no lines; data.lines is unused'} in trackers/${slug}/config.ts`);
 writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+if (Boolean(tagsOf) !== Boolean(config.data.tags)) console.warn(`note: ${tagsOf ? 'tags were written; add data.tags' : 'no prep.tags; data.tags is unused'} in trackers/${slug}/config.ts`);
 if (multiRegion !== Boolean(config.data.regions))
   console.warn(`note: ${multiRegion ? 'some units span several regions; add data.regions' : 'no unit spans several regions; data.regions is unused'} in trackers/${slug}/config.ts`);
 if (multiCountry !== Boolean(config.data.countries))

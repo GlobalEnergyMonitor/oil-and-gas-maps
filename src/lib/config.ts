@@ -20,6 +20,8 @@ export interface PrepConfig {
   sortBy: string[];
   /** GeoJSON only: which features are on the map at all; the rest are left out of the downloads too */
   keep?: (get: (column: string) => string) => boolean;
+  /** values for a facet on `tag`, for units that can have several (what a pipeline carries) */
+  tags?: (get: (column: string, optional?: boolean) => string) => string[];
   /** source columns dropped entirely (duplicates of others) */
   drop: string[];
   /** GeoJSON polygons (e.g. mine outlines) become an outlines file drawn under their plant's circle,
@@ -72,6 +74,8 @@ export interface DataFiles {
   /** only when some unit spans several regions (prep says so): the Region facet then lists a unit
    *  under each of its regions */
   regions?: string;
+  /** (idx, tag) pairs from prep.tags: a facet on the field `tag` lists a unit under each of its tags */
+  tags?: string;
   /** line units' geometry (prep.lines) */
   lines?: string;
   /** area units' geometry (prep.areas) */
@@ -97,6 +101,8 @@ export interface FacetConfig {
   collapsed?: boolean;
   /** display text per value, where the raw value reads badly (e.g. 'N/A' -> 'N/A (grinding plants)') */
   labels?: Record<string, string>;
+  /** product -> group: products are listed indented under their group, and ticking the group covers them */
+  parents?: Record<string, string>;
   /** the facet is a section for one kind of unit: it lists and filters only the units whose `field` is
    *  `value` and leaves the rest alone, and it has a switch that shows or hides them all. Several such
    *  facets share one status column, one per tracker on a combined map. */
@@ -124,6 +130,12 @@ export interface ColorConfig {
   values: Record<string, string>;
   /** colour for values not listed */
   other?: string;
+  /** the facet whose rows wear these colours, when it isn't the one on `field` */
+  facet?: string;
+  /** replacements on the dark and satellite basemaps, for colours too dark to see there */
+  onDark?: Record<string, string>;
+  /** a line of small print under the colour key */
+  note?: string;
 }
 
 export interface TableColumn {
@@ -245,6 +257,8 @@ export interface MapConfig {
   /** detail-file columns used by the UI */
   fields: { name: string; url: string; status: string; statusDisplay: string };
   color: ColorConfig;
+  /** a second way to colour the lines, offered as a switch in the colour key; `field` is a core column */
+  colorAlt?: ColorConfig;
   facets: FacetConfig[];
   /** show min/max unit capacity in the summary */
   summaryMinMax?: boolean;

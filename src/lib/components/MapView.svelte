@@ -168,11 +168,42 @@
 
   const LINE_LAYERS = ['gem-lines', 'gem-line-labels'];
   /** the full-detail lines are in (always true without a preview) */
+  /** the line layer is on the map */
+  let linesUp = $state(false);
   let linesFull = $state(!(config.data.lines && config.data.linesPreview));
+
+  const darkMap = $derived(basemap === 'dark' || basemap === 'satellite');
+  /** the lines' colours under the chosen colouring (tracker.color) */
+  function lineColors() {
+    const c = tracker.color;
+    return ['match', ['get', c === config.colorAlt ? 'a' : 'c'], ...Object.entries({ ...c.values, ...(darkMap ? c.onDark : {}) }).flat(), c.other ?? '#8f8f8e'];
+  }
+  /** which line is on top. By status: the configured order (unlisted statuses underneath), else capacity.
+   *  By the second colouring: its legend order, so the small groups listed last aren't buried.
+   *  Mapbox draws see-through lines first-come-on-top (it masks later ones so overlaps don't darken),
+   *  the reverse of opaque lines, so the key flips below full opacity. */
+  function lineOrder() {
+    const key = lineRank();
+    return config.lines!.opacity < 1 ? ['-', 0, key] : key;
+  }
+  function lineRank() {
+    const c = tracker.color;
+    if (c === config.colorAlt) return ['match', ['get', 'a'], ...Object.keys(c.values).flatMap((v, k) => [v, k + 1]), 0];
+    const order = config.lines!.sortOrder;
+    return order?.length ? ['match', ['get', 'c'], ...order.flatMap((v, k) => [v, k + 1]), 0] : ['get', 'w'];
+  }
+  $effect(() => {
+    const order = lineOrder();
+    const colors = lineColors(); // read first, so the effect follows the switch even before the map is up
+    if ((config.colorAlt || config.color.onDark) && linesUp) {
+      map.setPaintProperty('gem-lines', 'line-color', colors as any);
+      map.setLayoutProperty('gem-lines', 'line-sort-key', order as any);
+    }
+  });
 
   function addLines(data: TrackerData, fc: any) {
     const L = config.lines!;
-    const colors = ['match', ['get', 'c'], ...Object.entries(config.color.values).flat(), config.color.other ?? '#8f8f8e'];
+    const colors = lineColors();
     // width linear in capacity between the smallest and largest line capacity (as the old maps)
     let lo = Infinity, hi = -Infinity;
     for (let i = 0; i < data.n; i++) if (data.line![i] && data.capacity[i] > 0) { lo = Math.min(lo, data.capacity[i]); hi = Math.max(hi, data.capacity[i]); }
@@ -181,12 +212,9 @@
     const width = (pad: number) => ['interpolate', ['linear'], ['zoom'],
       1, byCap(L.minWidth + pad, L.maxWidth + pad), 10, byCap(L.highZoomMinWidth + pad, L.highZoomMaxWidth + pad)];
     map.addSource('gem-lines', { type: 'geojson', data: fc });
-    // which line is on top: the configured status order (unlisted statuses underneath), else capacity
-    const order = L.sortOrder?.length
-      ? ['match', ['get', 'c'], ...L.sortOrder.flatMap((v, k) => [v, k + 1]), 0]
-      : ['get', 'w'];
-    const layout = { 'line-cap': 'round', 'line-join': 'round', 'line-sort-key': order } as any;
+    const layout = { 'line-cap': 'round', 'line-join': 'round', 'line-sort-key': lineOrder() } as any;
     map.addLayer({ id: 'gem-lines', type: 'line', source: 'gem-lines', layout, paint: { 'line-color': colors as any, 'line-width': width(0) as any, 'line-opacity': L.opacity } });
+    linesUp = true;
     map.addLayer({ id: 'gem-lines-hl', type: 'line', source: 'gem-lines', layout, filter: ['==', ['get', 'i'], -1],
       paint: { 'line-color': HIGHLIGHT, 'line-width': width(2) as any } });
     map.addLayer({
@@ -551,7 +579,7 @@
 </script>
 
 <div class="map" bind:this={container}></div>
-{#if tracker.view === 'map' && !tracker.loading}<MapKey {tracker} {sized} />{/if}
+{#if tracker.view === 'map' && !tracker.loading}<MapKey {tracker} {sized} {darkMap} />{/if}
 <div class="map-buttons" role="toolbar" aria-label="Map options">
   {#if import.meta.env.VITE_MAP_MENU !== '0' && !config.hide?.includes('mapMenu')}<MapMenu slug={config.slug} />{/if}
   <div class="seg" role="group" aria-label="Projection">

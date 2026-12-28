@@ -7,6 +7,7 @@
 // GOIT (Oil, NGL) from GGIT (gas).
 import type { MapConfig, PrepConfig, FacetConfig, DetailItem, TableColumn } from './config.ts';
 import { MAP_DATA, PIPELINE_SHARED, PIPELINE_TABLE, gptOnly } from './pipelines.ts';
+import { fuelText } from './fuels.ts';
 
 /** the source files, all rebuilt daily (the pipelines whenever a route changes) */
 export const SOURCES = {
@@ -86,6 +87,7 @@ export function combinedPrep(source: string[], opts: { lines: boolean }): PrepCo
       // what sizes a mark: boe/d for the pipelines and extraction areas, which are measured the same way.
       // Plants and LNG terminals are drawn at one size, so theirs only weighs the slices of a mixed marker.
       scale: get => numberOrBlank(get('CapacityBOEd', true)) || numberOrBlank(get('CapacityMapScale', true)),
+      Carries: get => (get('Tracker', true).trim() ? '' : fuelText(get)), // pipelines only
       unit_s: get => get('UnitID', true),
       operator_s: get => get('Operator', true),
     },
@@ -95,6 +97,7 @@ export function combinedPrep(source: string[], opts: { lines: boolean }): PrepCo
       id_s: ['ProjectID', 'unit_s'],
       company_s: ['Owner', 'Parent', 'operator_s'],
       year_s: ['StartYear1'],
+      fuel_s: ['Carries'],
     },
     core: ['Status', 'tracker'],
     sortBy: ['tracker', 'CountriesOrAreas', 'project', 'ProjectID'],
@@ -118,6 +121,7 @@ export const COMBINED_DETAIL: DetailItem[] = [
   // the reported capacity of every unit in the card, each with its own unit (MMcf/d, million boe/y, MW)
   { field: 'Capacity', display: 'join', label: ['Capacity', 'Capacities'], unitField: 'CapacityUnits' },
   // pipelines
+  { field: 'Carries', display: 'join', label: ['Fuel', 'Fuels'] },
   { field: 'Diameter', display: 'join', label: ['Diameter', 'Diameters'], unitField: 'DiameterUnits' },
   { field: 'LengthKnownKm', display: 'join', label: ['Known length', 'Known lengths'], unit: 'km' },
   { field: 'LengthEstimateKm', display: 'join', label: ['Estimated length', 'Estimated lengths'], unit: 'km' },
@@ -152,6 +156,7 @@ export const COMBINED_SHARED = {
     'Project ID': ['id_s'],
     'Companies': ['company_s'],
     'Start Year': ['year_s'],
+    'Fuel': ['fuel_s'],
   },
   color: { field: 'Status', label: 'Status', values: COMBINED_COLORS },
   // every kind of point shares the status colours, so shape carries the tracker: power plants are
