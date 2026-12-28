@@ -6,7 +6,7 @@
 // property; the two pipelines files have none, which is how prep tells them apart, and their Fuel tells
 // GOIT (Oil, NGL) from GGIT (gas).
 import type { MapConfig, PrepConfig, FacetConfig, DetailItem, TableColumn } from './config.ts';
-import { MAP_DATA, PIPELINE_SHARED, PIPELINE_TABLE } from './pipelines.ts';
+import { MAP_DATA, PIPELINE_SHARED, PIPELINE_TABLE, gptOnly } from './pipelines.ts';
 
 /** the source files, all rebuilt daily (the pipelines whenever a route changes) */
 export const SOURCES = {
@@ -54,9 +54,9 @@ export const MIXED_TABLE: TableColumn[] = PIPELINE_TABLE.map(c => c.field === 'S
 
 export function sections(on: string[], which: ('GGIT' | 'GOIT' | 'GOGET' | 'GOGPT' | 'GGIT-LNG')[]): FacetConfig[] {
   const all: Record<string, FacetConfig> = {
-    GGIT: { key: 'pipelines', field: 'Status', label: 'GGIT (pipelines)', shape: 'line',
+    GGIT: { key: 'pipelines', field: 'Status', label: 'GPT (gas)', shape: 'line',
       values: ['operating', 'construction', 'proposed', 'shelved', 'mothballed', 'cancelled', 'retired', 'idle', 'idled', 'mixed status'] },
-    GOIT: { key: 'oil-pipelines', field: 'Status', label: 'GOIT (pipelines)', shape: 'line',
+    GOIT: { key: 'oil-pipelines', field: 'Status', label: 'GPT (liquids)', shape: 'line',
       values: ['operating', 'construction', 'proposed', 'shelved', 'mothballed', 'cancelled', 'retired', 'idle', 'idled'] },
     GOGET: { key: 'extraction', field: 'Status', label: 'GOGET', shape: 'circle', values: GOGET_STATUSES },
     GOGPT: { key: 'plants', field: 'Status', label: 'GOGPT', shape: 'square',
@@ -73,6 +73,7 @@ const numberOrBlank = (v: string) => (/^-?\d+(\.\d+)?$/.test(v.trim()) ? v.trim(
 export function combinedPrep(source: string[], opts: { lines: boolean }): PrepConfig {
   return {
     source,
+    keep: gptOnly,
     lon: 'lon',
     lat: 'lat',
     capacity: 'scale',
@@ -80,8 +81,8 @@ export function combinedPrep(source: string[], opts: { lines: boolean }): PrepCo
     projectId: 'project',
     derive: {
       project: get => get('Wiki').trim() || get('UnitID', true).trim() || get('ProjectID').trim(),
-      // only the pipelines files have no Tracker property; GOIT's carry Oil or NGL as the fuel, GGIT's gas
-      tracker: get => get('Tracker', true).trim() || (/^(oil|ngl)$/i.test(get('Fuel', true).trim()) ? 'GOIT' : 'GGIT'),
+      // only the pipelines files have no Tracker property; GGIT's carry gas as the fuel, GOIT's a liquid
+      tracker: get => get('Tracker', true).trim() || (/^gas\b/i.test(get('Fuel', true).trim()) ? 'GGIT' : 'GOIT'),
       // what sizes a mark: boe/d for the pipelines and extraction areas, which are measured the same way.
       // Plants and LNG terminals are drawn at one size, so theirs only weighs the slices of a mixed marker.
       scale: get => numberOrBlank(get('CapacityBOEd', true)) || numberOrBlank(get('CapacityMapScale', true)),

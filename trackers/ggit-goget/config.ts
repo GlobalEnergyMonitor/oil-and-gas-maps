@@ -6,7 +6,7 @@ import { COMBINED_SHARED, SOURCES, combinedPrep, combinedData, GEO_FACETS, secti
 export const config: MapConfig = {
   ...COMBINED_SHARED,
   slug: 'ggit-goget',
-  title: 'GGIT (pipelines) + GOGET',
+  title: 'GPT (gas) + GOGET',
   data: combinedData({ lines: true }),
   prep: combinedPrep([SOURCES.pipelines, SOURCES.gogetAreas, SOURCES.gogetPoints], { lines: true }),
   shapes: undefined,

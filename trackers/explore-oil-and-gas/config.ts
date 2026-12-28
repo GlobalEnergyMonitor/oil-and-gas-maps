@@ -1,35 +1,28 @@
 import type { MapConfig } from '../../src/lib/config.ts';
-import { COMBINED_SHARED, SOURCES, combinedPrep, combinedData, GEO_FACETS, sections, MIXED_TABLE } from '../../src/lib/combined.ts';
+import { PIPELINE_SHARED } from '../../src/lib/pipelines.ts';
+import { config as gpt } from '../gpt/config.ts';
 
-// Explore oil and gas: a parallel copy of the ggit-goit-goget-gogpt map (every oil and gas tracker on one
-// map), kept separate so it can change for the oil and gas landing page without touching the research map.
-// Same sources, no data files of its own.
-const LABELS: Record<string, string> = {
-  GOIT: 'Oil pipelines',
-  GGIT: 'Gas pipelines',
-  GOGET: 'Extraction areas',
-  GOGPT: 'Oil and gas plants',
-  'GGIT-LNG': 'LNG terminals',
-};
-
+// Explore oil and gas: the gpt map (gas, oil and NGL pipelines together) dressed for the oil and gas landing
+// page, with a switch for each fuel group under the status list. Same sources and the same limit on what is
+// public as the gpt map; no data files of its own.
 export const config: MapConfig = {
-  ...COMBINED_SHARED,
+  ...gpt,
   slug: 'explore-oil-and-gas',
-  title: 'Explore oil and gas',
+  title: 'Explore oil and gas pipelines',
   // the landing page shows this map in a frame with its own heading, so the panel starts at the download buttons
   hide: ['title', 'updated', 'mapMenu'],
   siteButtons: true,
-  // see-through marks so layers that overlap (a pipeline across an extraction area, plants stacked on a terminal) stay visible
-  // points follow gem-explorer's plants view: 0.72 fill, pale rim on big circles, and small ones fade out when zoomed out
-  circles: { ...COMBINED_SHARED.circles, opacity: 0.72, paleRim: true, lowZoomFade: { minOpacity: 0.06, fullAt: 2000, fromZoom: 5, toZoom: 9 } },
-  lines: { ...COMBINED_SHARED.lines, opacity: 0.6 },
-  areaOpacity: 0.18,
-  // a clicked route or point lights up in the GEM site's orange, like the download button
+  // see-through lines, so pipelines that share a corridor stay visible
+  lines: { ...PIPELINE_SHARED.lines, opacity: 0.6 },
+  // a clicked route lights up in the GEM site's orange, like the download button
   highlightColor: '#FE4F2D',
-  data: combinedData({ lines: true }),
-  prep: combinedPrep([SOURCES.pipelines, SOURCES.oilPipelines, SOURCES.gogetAreas, SOURCES.gogetPoints, SOURCES.plants, SOURCES.lng], { lines: true }),
-  // every tracker on, each legend section collapsed and named for what it holds rather than the tracker
-  facets: [...sections(['GOIT', 'GGIT', 'GOGET', 'GOGPT', 'GGIT-LNG'], ['GOIT', 'GGIT', 'GOGET', 'GOGPT', 'GGIT-LNG'])
-    .map(f => ({ ...f, label: LABELS[f.scope!.value as string], collapsed: true })), ...GEO_FACETS],
-  table: MIXED_TABLE,
+  prep: {
+    ...gpt.prep!,
+    derive: { ...gpt.prep!.derive, fuelGroup: get => (/^gas$/i.test(get('Fuel').trim()) ? 'gas' : 'liquids') },
+    core: [...gpt.prep!.core, 'fuelGroup'],
+  },
+  facets: gpt.facets.flatMap(f => f.key !== 'fuel' ? [f] : [
+    { key: 'gas', field: 'Fuel', label: 'Gas', shape: 'line' as const, scope: { field: 'fuelGroup', value: 'gas' }, labels: { gas: 'Gas' }, collapsed: true },
+    { key: 'liquids', field: 'Fuel', label: 'Oil and NGL', shape: 'line' as const, scope: { field: 'fuelGroup', value: 'liquids' }, values: ['Oil', 'NGL'], collapsed: true },
+  ]),
 };

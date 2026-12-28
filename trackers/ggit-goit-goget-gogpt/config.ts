@@ -8,7 +8,7 @@ import { COMBINED_SHARED, SOURCES, combinedPrep, combinedData, GEO_FACETS, secti
 export const config: MapConfig = {
   ...COMBINED_SHARED,
   slug: 'ggit-goit-goget-gogpt',
-  title: 'GGIT (pipelines) + GOIT (pipelines) + GOGET + GOGPT + GGIT (LNG terminals)',
+  title: 'GPT (gas) + GPT (liquids) + GOGET + GOGPT + GGIT (LNG terminals)',
   data: combinedData({ lines: true }),
   prep: combinedPrep([SOURCES.pipelines, SOURCES.oilPipelines, SOURCES.gogetAreas, SOURCES.gogetPoints, SOURCES.plants, SOURCES.lng], { lines: true }),
   facets: [...sections(['GGIT', 'GOIT', 'GOGET', 'GOGPT', 'GGIT-LNG'], ['GGIT', 'GOIT', 'GOGET', 'GOGPT', 'GGIT-LNG']), ...GEO_FACETS],

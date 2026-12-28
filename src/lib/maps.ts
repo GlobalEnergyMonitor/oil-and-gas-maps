@@ -3,16 +3,18 @@ export interface MapLink { slug: string; label: string }
 
 export const MAP_GROUPS: { label: string; maps: MapLink[] }[] = [
   { label: 'Pipelines', maps: [
-    { slug: 'goit', label: 'GOIT (pipelines)' },
-    { slug: 'ggit', label: 'GGIT (pipelines)' },
+    { slug: 'gpt', label: 'GPT (pipelines)' },
+    { slug: 'pipelines', label: 'All pipelines' },
+    { slug: 'gpt-liquids', label: 'GPT (liquids)' },
+    { slug: 'gpt-gas', label: 'GPT (gas)' },
   ] },
   { label: 'Extraction', maps: [
     { slug: 'goget', label: 'GOGET' },
   ] },
   { label: 'Combined', maps: [
-    { slug: 'ggit-goget', label: 'GGIT (pipelines) + GOGET' },
-    { slug: 'ggit-goget-gogpt', label: 'GGIT (pipelines) + GOGET + GOGPT + GGIT (LNG terminals)' },
-    { slug: 'explore-oil-and-gas', label: 'Explore oil and gas (every tracker)' },
-    { slug: 'ggit-goit-goget-gogpt', label: 'GGIT (pipelines) + GOIT (pipelines) + GOGET + GOGPT + GGIT (LNG terminals)' },
+    { slug: 'ggit-goget', label: 'GPT (gas) + GOGET' },
+    { slug: 'ggit-goget-gogpt', label: 'GPT (gas) + GOGET + GOGPT + GGIT (LNG terminals)' },
+    { slug: 'explore-oil-and-gas', label: 'Explore oil and gas pipelines' },
+    { slug: 'ggit-goit-goget-gogpt', label: 'GPT (gas) + GPT (liquids) + GOGET + GOGPT + GGIT (LNG terminals)' },
   ] },
 ];

@@ -10,8 +10,10 @@ The maps run on David Raznick's [gem-maps](https://github.com/GlobalEnergyMonito
 
 Deployed to GitHub Pages on every push to `main`:
 
-- https://globalenergymonitor.github.io/oil-and-gas-maps/trackers/goit/
-- https://globalenergymonitor.github.io/oil-and-gas-maps/trackers/ggit/
+- https://globalenergymonitor.github.io/oil-and-gas-maps/trackers/gpt/
+- https://globalenergymonitor.github.io/oil-and-gas-maps/trackers/pipelines/
+- https://globalenergymonitor.github.io/oil-and-gas-maps/trackers/gpt-liquids/
+- https://globalenergymonitor.github.io/oil-and-gas-maps/trackers/gpt-gas/
 - https://globalenergymonitor.github.io/oil-and-gas-maps/trackers/goget/
 - https://globalenergymonitor.github.io/oil-and-gas-maps/trackers/ggit-goget/
 - https://globalenergymonitor.github.io/oil-and-gas-maps/trackers/ggit-goget-gogpt/
@@ -56,20 +58,24 @@ So the data is a snapshot taken when the site was built, not read live. Every da
 - each GOGET field shown once, as its outline when it has one and otherwise as a point (`prep.areas`)
 - several source files merged into one map (`prep.source` as a list)
 - basemap buttons: Default (the 2026 brand basemap, gemteam1 "Option D"), Satellite, and Mapbox's stock Light and Dark (`BASEMAPS` in `src/lib/site.ts`), plus Globe and Mercator projections
-- the reader's last projection and basemap are kept in the browser's localStorage (`oil-and-gas-maps:view`) and shared by all five maps
+- the reader's last projection and basemap are kept in the browser's localStorage (`oil-and-gas-maps:view`) and shared by all the maps
 - the legend opens with the status sections expanded and Region and Country/Area collapsed
 
 ## Updating the data a map shows
 
 Each map's sources are named in `trackers/<name>/config.ts` (the pipeline and combined settings they share are in `src/lib/pipelines.ts` and `src/lib/combined.ts`). To point a map at new data, change the source URL and push. The data file must expose the property names the config references (see the existing files for the schema).
 
-**The GOIT and GGIT maps update themselves.** Their files,
+**The GPT (liquids) and GPT (gas) maps update themselves.** They were called GOIT (pipelines) and GGIT (pipelines) until December 2026; the old addresses `trackers/goit/` and `trackers/ggit/` redirect to `trackers/gpt-liquids/` and `trackers/gpt-gas/`, and those two folders still hold the data. Their files,
 `trackers/goit/goit_map_latest.geojson` and `trackers/ggit/ggit_map_latest.geojson`,
 are committed here by
 [goit-ggit-data-ops](https://github.com/GlobalEnergyMonitor/goit-ggit-data-ops)
 (its `build map data` workflow, using a deploy key stored there as `OIL_AND_GAS_MAPS_DEPLOY_KEY`) whenever
 [goit-ggit-pipeline-routes](https://github.com/GlobalEnergyMonitor/goit-ggit-pipeline-routes)
 updates its `normalized` branch, plus a daily cron for sheet-only edits. The files use the data-team handoff schema (`PipelineName`, `Status`, `Wiki`, `CapacityBOEd`, …) with null-geometry rows dropped. raw.githubusercontent.com caches for up to 5 minutes and sends CORS headers. GitHub rejects files over 100 MB and these are about 70 MB each, so watch their size. The GGIT map shows gas pipelines only; LNG terminals will get their own map separately.
+
+**The gpt map** is the Global Pipelines Tracker: the gas and liquid pipelines on one map, with no data files of its own. GPT publishes only pipelines that carry natural gas, crude oil or NGL, alone or with something else (LPG counts as NGL, as in `gem-tracker-constants`). `gptOnly` in `src/lib/pipelines.ts` holds that rule, and every map that shows GPT pipelines uses it as its `prep.keep`: gpt, gpt-gas, gpt-liquids, explore-oil-and-gas and the combined maps. It reads the simplified `Fuel` label, where a line that carries oil and refined products says Oil, and leaves out coke oven gas, which upstream labels gas (by ProjectID in `NOT_GPT`, and by `FuelDetail` where the file has that column). Features left out by `prep.keep` are not in the downloads either.
+
+**The pipelines map** (All pipelines) reads the same two files with no fuel limit. A fuel the files gain later shows up in its Fuel list and on no GPT map.
 
 **The ggit-goget map** overlays GOGET oil & gas extraction areas on the GGIT
 pipelines. It merges several sources: the same auto-updating GGIT file, plus two committed GOGET
@@ -131,9 +137,9 @@ The daily `build map data` workflow (`.github/workflows/build-map-data.yml`, 06:
 
 When a new upload week starts, add its folder id to `FOLDERS` in `Code.gs` (here and in the Apps Script project).
 
-**The explore-oil-and-gas map** is a parallel copy of the ggit-goit-goget-gogpt map, with the same sources and no data of its own, kept apart so it can change for the oil and gas landing page without touching the research map. Its config sets `hide` to leave out the panel title, the interim-map banner with the last-updated time, and the map menu; the download buttons stay, styled orange like the GEM website's (`siteButtons`), and every tracker's legend section starts collapsed, named for what it holds (Oil pipelines, Gas pipelines, Extraction areas, Oil and gas plants, LNG terminals).
+**The explore-oil-and-gas map** is the gpt map dressed for the oil and gas landing page: gas, oil and NGL pipelines only, one status list, and under it a switch each for Gas and for Oil and NGL (opening Oil and NGL gives a checkbox for each). Its config builds on `trackers/gpt/config.ts`, so it has the same sources and the same fuel rule. It sets `hide` to leave out the panel title, the interim-map banner with the last-updated time, and the map menu; the download buttons stay, styled orange like the GEM website's (`siteButtons`). Until December 2026 it showed every oil and gas tracker.
 
-**The ggit-goit-goget-gogpt map** is every oil and gas tracker on one map: the ggit-goget-gogpt map plus the GOIT oil and NGL pipelines from `trackers/goit/`. It has no data files of its own. The two pipeline files carry no `Tracker` property, so prep labels a line GOIT when its `Fuel` is Oil or NGL and GGIT otherwise (`tracker` in `combinedPrep`). The two pipeline trackers share the status colors and get a legend section each.
+**The ggit-goit-goget-gogpt map** is every oil and gas tracker on one map: the ggit-goget-gogpt map plus the GOIT oil and NGL pipelines from `trackers/goit/`. It has no data files of its own. The two pipeline files carry no `Tracker` property, so prep labels a line GGIT when its `Fuel` is gas and GOIT otherwise (`tracker` in `combinedPrep`). The two pipeline trackers share the status colors and get a legend section each.
 
 **The ggit-goget-gogpt map** is the ggit-goget map with two more sources: GOGPT
 oil & gas power plants and GGIT LNG terminals. It reads the GGIT pipelines file
@@ -149,7 +155,7 @@ so regenerating them updates both maps — plus two committed files of its own:
   115-column all-fields CSV; this builder pulls only the columns the map draws,
   so the two don't have to stay in step. Terminals with no coordinates in the DB
   (a handful) are skipped and listed in the output. **The LNG terminals are only
-  on this map** — the ggit map stays gas pipelines only.
+  on this map** — the gpt-gas map stays gas pipelines only.
 
 Units aren't merged: a project's units (the features sharing a wiki page) are counted individually and listed in its card, as a pie when their statuses differ.
 
@@ -168,10 +174,10 @@ Needs Node 24 (the build imports the TypeScript configs directly).
 ```
 npm install
 npm run data     # fetch the sources and build mapdata/<map>/latest/ (about 20 s)
-npm run dev      # then open http://localhost:5173/trackers/goit/
+npm run dev      # then open http://localhost:5173/trackers/gpt/
 ```
 
-`npm run data -- goit` builds one map. `npm run check` type-checks. To see what a deploy serves: `npm run stage && npm run build && npx vite preview`.
+`npm run data -- gpt` builds one map. `npm run check` type-checks. To see what a deploy serves: `npm run stage && npm run build && npx vite preview`.
 
 Data loads from the committed `raw.githubusercontent.com` URLs even when running locally, so a regenerated geojson only shows up after it's pushed. Built data (`mapdata/`, `public/data/`) and the fonts are not in git. The fonts come from Fontshare at build time because their license does not allow putting them in a public repo.
 
@@ -189,4 +195,4 @@ Data loads from the committed `raw.githubusercontent.com` URLs even when running
 - `data/goget_bulk_drive/`: bulk files in the Drive folder but not on Asana (committed)
 - `data/goget_bulk_static/`: bulk-upload Google Sheets exported by hand for the overlay (see the GOGET section)
 
-To add a map, add `trackers/<name>/` with `config.ts`, `index.html` and `main.ts` (copy `trackers/goit/`), list it in `src/lib/maps.ts` and both `index.html` pages, then run `npm run data -- <name>`. The build prints warnings about the data; read them.
+To add a map, add `trackers/<name>/` with `config.ts`, `index.html` and `main.ts` (copy `trackers/gpt-liquids/`), list it in `src/lib/maps.ts` and both `index.html` pages, then run `npm run data -- <name>`. The build prints warnings about the data; read them.

@@ -58,8 +58,16 @@ const src = srcs[0];
 const isGeojson = srcs.every(s => /\.(geo)?json(\?|$)/i.test(s));
 if (srcs.length > 1 && !isGeojson) throw new Error('several sources must all be GeoJSON');
 // several sources: the merged collection stands in for "the source" (it is what a download offers)
-const text = srcs.length === 1 ? texts[0]
+let text = srcs.length === 1 ? texts[0]
   : JSON.stringify({ type: 'FeatureCollection', features: texts.flatMap(t => JSON.parse(t).features) });
+if (P.keep) {
+  // before anything else is read from it, so a feature left out is not in the downloads either
+  if (!isGeojson) throw new Error('prep.keep needs a GeoJSON source');
+  const fc = JSON.parse(text), before = fc.features.length;
+  fc.features = fc.features.filter(f => P.keep(c => String(f.properties?.[c] ?? '')));
+  console.log(`prep.keep: left out ${before - fc.features.length} of ${before} features`);
+  text = JSON.stringify(fc);
+}
 const outlineFeatures = [];
 /** row -> line geometry, for line units */
 const lineOf = new Map();

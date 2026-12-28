@@ -18,6 +18,8 @@ export interface PrepConfig {
   core: string[];
   /** sort order of the file: chosen for compression (see spikes/data) */
   sortBy: string[];
+  /** GeoJSON only: which features are on the map at all; the rest are left out of the downloads too */
+  keep?: (get: (column: string) => string) => boolean;
   /** source columns dropped entirely (duplicates of others) */
   drop: string[];
   /** GeoJSON polygons (e.g. mine outlines) become an outlines file drawn under their plant's circle,
