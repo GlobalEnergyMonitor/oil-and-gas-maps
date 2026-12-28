@@ -5,8 +5,6 @@ export const MAP_GROUPS: { label: string; maps: MapLink[] }[] = [
   { label: 'Pipelines', maps: [
     { slug: 'gpt', label: 'GPT' },
     { slug: 'pipelines', label: 'All pipelines' },
-    { slug: 'gpt-liquids', label: 'GPT (liquids)' },
-    { slug: 'gpt-gas', label: 'GPT (gas)' },
   ] },
   { label: 'Extraction', maps: [
     { slug: 'goget', label: 'GOGET' },
