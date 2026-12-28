@@ -30,14 +30,10 @@ const numberOrBlank = (v: string) => (/^-?\d+(\.\d+)?$/.test(v.trim()) ? v.trim(
  *  with something else. The files' Fuel labels are already simplified, so a line that carries oil and
  *  refined products says Oil; any other label (refined products only, CO2, ...) is not GPT. */
 const GPT_FUELS = ['gas', 'oil', 'ngl'];
-/** what those labels let through that the rule doesn't: ProjectID -> what the backend sheet says it carries */
-const NOT_GPT: Record<string, string> = {
-  P7111: 'coke oven gas', // Wuhai-Yinchuan Gas Pipeline; labeled gas upstream
-};
 /** prep.keep for every map with GPT in its name; units of other trackers (they have a Tracker) all stay */
 export const gptOnly = (get: (column: string) => string) =>
-  !!get('Tracker').trim() || (GPT_FUELS.includes(get('Fuel').trim().toLowerCase()) && !(get('ProjectID').trim() in NOT_GPT)
-    && !/^coke oven gas$/i.test(get('FuelDetail').trim())); // the sheet's own wording, where the file has it
+  !!get('Tracker').trim() || (GPT_FUELS.includes(get('Fuel').trim().toLowerCase())
+    && !/^coke oven gas$/i.test(get('FuelDetail').trim())); // not natural gas, and older files label it gas
 
 export function pipelinePrep(file: string): PrepConfig {
   return {

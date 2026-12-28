@@ -127,7 +127,7 @@
   .switch input:focus-visible ~ .track { outline: 2px solid var(--highlight); outline-offset: 1px; }
   /* the parts of a section: equal shares of the list's full width */
   .split { display: flex; gap: 0.4rem; margin: 0.35rem 0 0.4rem; }
-  .part { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: space-between; padding: 0.3rem 0.45rem; border: 1px solid var(--border); border-radius: 5px; }
+  .part { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: space-between; padding: 0.3rem 0.4rem 0.3rem 0.75rem; border: 1px solid var(--border); border-radius: 999px; }
   .part:hover { border-color: var(--interactive); }
   .switch.part input { position: absolute; }
   .part-name { font-weight: 475; }
